@@ -739,10 +739,13 @@ dailybot kudos give --to <user-uuid> --message "Thanks for the help." --yes
 | `--to` | `-t` | Receiver full name or UUID. Required. |
 | `--message` | `-m` | Kudos message (team-visible). Required. |
 | `--value` | | Optional company value UUID. |
+| `--send-as-user` | | Give the kudos in the name of this member (user UUID). Org admins only; needs `dailybot-cli >= 3.30.0`. Sent as `send_as_user` on `POST /v1/kudos/`. |
 | `--yes` | `-y` | Skip confirmation. |
 | `--json` | | Emit machine-readable JSON. |
 
 **Safety:** Self-kudos returns exit code `4`. Ambiguous names return exit code `2` with matches listed.
+
+**In another member's name:** with `--send-as-user`, the kudos rules (no kudos to yourself, daily limits) apply to the named member. Refusals: `403 org_admin_required` (nothing is created), `400 send_as_user_invalid_uuid`, `400 send_as_user_not_found` (not an active member of your organization), `400 send_as_user_conflict` (sent with `by_dailybot`). Use it only when the developer explicitly asks.
 
 ### `dailybot user list`
 
@@ -1072,12 +1075,13 @@ Beyond agent-specific endpoints, your API key gives you access to the full Daily
 | `GET /v1/users/` | List team members |
 | `GET /v1/teams/` | List teams |
 | `GET /v1/organization/` | Get organization info |
-| `POST /v1/send-message/` | Send a bot message to a chat platform (Slack, Teams, Discord, Google Chat). Accepts `X-API-KEY` **or** `Authorization: Bearer` (login session, role-scoped). Targets `target_users` / `target_channels` / `target_teams`; optional `thread_responses[]` (≤10) posts replies inside the parent's thread in the same call; passing `bot_message_id` edits that message (parent or reply). Exposed in the CLI as `dailybot chat send` / `dailybot chat update` (introduced in [`1.13.0`](https://github.com/DailybotHQ/cli/releases/tag/v1.13.0); current published version [`1.16.0`](https://pypi.org/project/dailybot-cli/)) and in the `dailybot-chat` sub-skill. |
+| `POST /v1/send-message/` | Send a bot message to a chat platform (Slack, Teams, Discord, Google Chat). Accepts `X-API-KEY` **or** `Authorization: Bearer` (login session, role-scoped). Targets `target_users` / `target_channels` / `target_teams`; optional `thread_responses[]` (≤10) posts replies inside the parent's thread in the same call; passing `bot_message_id` edits that message (parent or reply). Exposed in the CLI as `dailybot chat send` / `dailybot chat update` (introduced in [`1.13.0`](https://github.com/DailybotHQ/cli/releases/tag/v1.13.0); latest on [PyPI](https://pypi.org/project/dailybot-cli/)) and in the `dailybot-chat` sub-skill. |
 | `POST /v1/open-conversation/` | Open (or idempotently reuse) a private **Slack group DM** (MPIM) that includes the Dailybot bot plus the given users. Body `{ users_uuids: [...] }` → `{ channel }`. Accepts `X-API-KEY` **or** `Authorization: Bearer`. **Slack only** (`406 open_conversation_not_supported` otherwise), **org-admin only** (`403`). Exposed in the CLI as `dailybot conversation open` (introduced in [`3.2.0`](https://github.com/DailybotHQ/cli/releases/tag/v3.2.0)) and in the `dailybot-conversation` sub-skill; `-m/--message` chains a `group_chat` `send-message`. |
 | `POST /v1/send-email/` | Send an email |
 | `GET /v1/followups/` | List daily standups |
 | `GET /v1/checkins/` | List standup check-ins |
-| `GET /v1/kudos/timeline/` | View team recognition feed |
+| `GET /v1/kudos/` | View your recognition feed (`?filter=kudos_received\|kudos_given`); `GET /v1/kudos/organization/` is the org-wide feed (admin-only) and `GET /v1/kudos/wall-of-fame/` the leaderboard |
+| `POST /v1/kudos/` | Give kudos (`send_as_user`, org admins only, gives it in another member's name) |
 | `GET /v1/workflows/` | List automated workflows |
 | `POST /v1/invite-user/` | Invite a user to the organization |
 | `POST /v1/webhook-subscription/` | Register an organization webhook |
