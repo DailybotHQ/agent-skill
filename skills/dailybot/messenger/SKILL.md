@@ -102,7 +102,7 @@ dailybot agent ask --to me@example.com "Which staging DB should the migration us
 | `0` | `asked` | Sent; no `--wait` | Continue other work; read later (Step 3) |
 | `124` | `timed_out` | Nobody answered in time | Do not ask again; continue with safe work, check Step 3 later |
 | `3` | — | Not connected, or credential refused | Step 1 (`connect` again) |
-| `4` | — | `code` `feature_disabled`: the organization cannot use agent messaging (not on the new Dailybot). Other codes: the agent is paused or not allowed | Tell the developer once; stop using this skill |
+| `4` | — | `code` `feature_disabled`: the organization cannot use agent messaging (not on the new Dailybot). Other codes: the agent is paused or not allowed | `feature_disabled`: tell the developer once and stop using this skill. Other codes: tell the developer the agent's owner must resume it in Dailybot; do not re-`connect` or re-ask until they say it is resumed |
 | `6` | — | Rate limited — a person gets at most **10 agent questions a day** | Stop asking; batch what's left into one question later |
 
 Durations: `90s`, `10m`, `1h30m`, up to `7d`. Prefer a short `--wait` (≤ 30m)
