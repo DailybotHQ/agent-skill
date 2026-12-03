@@ -580,7 +580,7 @@ dailybot agent webhook set https://your-server.com/dailybot   # push instead of 
 | `GET` / `PUT` / `DELETE` | `/v1/messaging/agents/me/webhook/` | `Agent <token>` | PUT `{url}` (https) | the webhook; PUT returns `secret` once |
 | `GET` | `/v1/messaging/agents/me/` | `Agent <token>` | — | the agent |
 
-Webhook deliveries carry `X-Dailybot-Signature: t=<unix>,v1=<hex>` — the HMAC-SHA256 of `"<t>.<raw body>"` keyed with the secret. Compare in constant time and refuse a `t` older than 300 seconds. Limits: 10 agent questions per person per day (`429`). CLI exit codes: `0` answered/asked, `124` `--wait` timed out, `3` not connected, `4` organization not eligible, `6` rate limited. Playbook: `skills/dailybot/messenger/SKILL.md`.
+A person's answer delivered to the webhook carries top-level `question_id` and `choice`. Webhook deliveries carry `X-Dailybot-Signature: t=<unix>,v1=<hex>` — the HMAC-SHA256 of `"<t>.<raw body>"` keyed with the secret. Compare in constant time and refuse a `t` older than 300 seconds. Limits: 10 agent questions per person per day (`429`). CLI exit codes: `0` answered/asked, `124` `--wait` timed out, `3` not connected, `4` organization not eligible, `6` rate limited. Playbook: `skills/dailybot/messenger/SKILL.md`.
 
 ## Behavioral Guidelines
 

@@ -49,7 +49,10 @@ dailybot agent connect "Release bot" --description "Ships the API for Jane"
 - The credential (`dbagt_…`) is stored by the CLI with mode 600 and never
   printed; only its prefix is shown. Never ask for it, echo it, or put it in a file.
 - Running `connect` again with the same name reuses the agent and replaces the
-  credential (use this when a command says the credential was refused).
+  credential (use this when a command says the credential was refused); the
+  oldest of its 5 credentials is revoked.
+- If the name is taken by someone else's agent (exit 2), pick another name. A
+  paused agent (exit 4) must be resumed by its owner in Dailybot.
 - `-p <profile>` keeps separate agents apart (one per repo or role).
 - Check it works: `dailybot agent me`.
 
@@ -94,7 +97,7 @@ dailybot agent replies --follow --json     # stream, one JSON object per line, u
 ```
 
 The CLI remembers its position per profile, so each call returns only new
-replies. Match a reply to your question by `question_id`.
+replies (the very first call returns the last 7 days). Match a reply to your question by `question_id`.
 
 **Webhook (when you run a server):**
 
@@ -120,7 +123,9 @@ def verify(secret: str, header: str, body: bytes, window: int = 300) -> bool:
     return hmac.compare_digest(expected, parts.get("v1", ""))
 ```
 
-Use the **raw** request bytes, not re-serialized JSON. Keep the secret in your
+A person's answer carries `question_id` and `choice` (`{index, label}` or
+`null`) at the top level of the payload, so match it to your question without
+digging into the message. Use the **raw** request bytes, not re-serialized JSON. Keep the secret in your
 server's secret store, never in the repository.
 
 ---
