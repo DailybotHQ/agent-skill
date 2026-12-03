@@ -1081,7 +1081,7 @@ Beyond agent-specific endpoints, your API key gives you access to the full Daily
 | `GET /v1/followups/` | List daily standups |
 | `GET /v1/checkins/` | List standup check-ins |
 | `GET /v1/kudos/` | View your recognition feed (`?filter=kudos_received\|kudos_given`); `GET /v1/kudos/organization/` is the org-wide feed (admin-only) and `GET /v1/kudos/wall-of-fame/` the leaderboard |
-| `POST /v1/kudos/` | Give kudos (`send_as_user`, org admins only, gives it in another member's name) |
+| `POST /v1/kudos/` | Give kudos to users or teams (optional body field `send_as_user`: org admins only, gives it in another member's name) |
 | `GET /v1/workflows/` | List automated workflows |
 | `POST /v1/invite-user/` | Invite a user to the organization |
 | `POST /v1/webhook-subscription/` | Register an organization webhook |

@@ -25,7 +25,7 @@ Two recipient types are supported:
 
 ## Auth model — API key or login
 
-Kudos commands accept **either** a Bearer login session (`dailybot login`) **or** an org API key (`DAILYBOT_API_KEY`). Kudos are scoped to the acting identity (the server resolves the API key's owner), so they appear as coming from that user.
+Kudos commands accept **either** a Bearer login session (`dailybot login`) **or** an org API key (`DAILYBOT_API_KEY`). Kudos are scoped to the acting identity (the server resolves the API key's owner), so they appear as coming from that user. The one exception is `--send-as-user` (org admins only): the kudos then comes from the named member. See [§ Give kudos in another member's name](#give-kudos-in-another-members-name---send-as-user).
 
 If the developer has only an API key, kudos still work — the CLI falls back to `X-API-KEY`. Prefer `dailybot login` when they want the kudos attributed to their own human account.
 
@@ -344,7 +344,7 @@ The server's `{detail, code}` 4xx shape is surfaced verbatim in `--json` mode as
 | `4`  | `org_admin_required` | `--send-as-user` from a caller who is not an org admin. Nothing was created. | "Giving kudos in someone else's name needs an organization admin. Nothing was sent." Do not retry without the flag unless the developer asks. |
 | `2`  | `send_as_user_invalid_uuid` | `--send-as-user` is not a UUID. | Ask for the member's UUID (`dailybot user list`). |
 | `2`  | `send_as_user_not_found` | No active member of the caller's organization has that UUID. | "That member isn't active in your organization." Confirm the UUID with `dailybot user list`. |
-| `2`  | `send_as_user_conflict` | `send_as_user` was sent together with `by_dailybot` (HTTP only; the CLI never sends both). | Drop one of the two fields. |
+| `2`  | `send_as_user_conflict` | `send_as_user` was sent together with `by_dailybot`, a body field that credits the kudos to Dailybot itself. Agents never set `by_dailybot`; the CLI never sends it. | Remove `by_dailybot` from the body. |
 | (any 4xx) | (other) | Other server error | Surface the `detail` text verbatim. |
 
 ### Safety constraints
@@ -362,7 +362,7 @@ The server's `{detail, code}` 4xx shape is surfaced verbatim in `--json` mode as
 
 **Use it only when the developer explicitly asks** to give kudos on someone else's behalf ("send kudos to Jane from Alex", "give the kudo in Maria's name"). Never pick it on your own, never use it to work around a refusal (self-kudos, daily limit), and never use it to make a kudo look like it came from someone who didn't ask for it.
 
-1. Resolve the member to a UUID (`dailybot user list --search "<name>"`) and show the developer the name you matched.
+1. Resolve the member to a UUID (`dailybot user list --json`, match the name client-side) and show the developer the name you matched. The CLI's confirmation also names the member, or says the UUID isn't in the directory.
 2. Confirm with both names: *"Send kudos to Jane Doe **in Alex Admin's name**: '<message>'? (yes/no)"*
 3. Send:
 
@@ -374,7 +374,7 @@ dailybot kudos give \
   --yes
 ```
 
-The CLI checks the UUID format before calling the API and prints `Given in the name of: <member>` on success. The refusals (`org_admin_required`, `send_as_user_invalid_uuid`, `send_as_user_not_found`, `send_as_user_conflict`) are in the error table above. Without the flag the command behaves exactly as before.
+The CLI checks the UUID format before calling the API. On success it prints `Given in the name of: <member>` only when the API's answer confirms that member as the giver; otherwise it warns. Surface that warning: the kudos may have been given as the caller. The refusals (`org_admin_required`, `send_as_user_invalid_uuid`, `send_as_user_not_found`, `send_as_user_conflict`) are in the error table above. Without the flag the command behaves exactly as before.
 
 ---
 
@@ -481,13 +481,13 @@ curl -s -X POST \
   -H "Content-Type: application/json" \
   https://api.dailybot.com/v1/kudos/ \
   -d '{
-    "users_receivers": ["<receiver-uuid>"],
+    "receivers": ["<receiver-uuid>"],
     "content": "Thanks for the help!",
     "send_as_user": "<giver-uuid>"
   }'
 ```
 
-Same rules as the CLI flag: an org admin's key, an active member, only on the developer's explicit request. Don't combine it with `by_dailybot` (`400 send_as_user_conflict`).
+Same rules as the CLI flag: an org admin's key, an active member, only on the developer's explicit request. Don't add `by_dailybot` (a field that credits the kudos to Dailybot itself) alongside it: that is `400 send_as_user_conflict`.
 
 ### Send kudos to both (users + teams in one list)
 

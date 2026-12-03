@@ -109,21 +109,24 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > **`dailybot-tasks` (Plan) needs `>= 3.25.0`**: every Plan command lives under
 > `dailybot plan`. If `dailybot plan tasks status` says there is no such command,
 > run `dailybot upgrade`.
-> **Recommended install / upgrade target: latest release (`3.25.1`)** —
+> **Kudos `--send-as-user` (give kudos in another member's name, org admins only)
+> needs `>= 3.30.0`.** Every other kudos command is in the baseline.
+> **Recommended install / upgrade target: latest release** —
 > `dailybot upgrade` (or `pip install --upgrade dailybot-cli`) always satisfies
 > both floors and picks up the guest/role refusal wording agents should surface.
 >
 > Requires **Python >= 3.10**. The wheel is `py3-none-any` (pure Python), MIT-licensed.
 >
-> **Current published version: `dailybot-cli 3.25.1`** on
+> **Latest published version:** see
 > [PyPI](https://pypi.org/project/dailybot-cli/) — what `pip install
-> --upgrade dailybot-cli` (or `dailybot upgrade`) installs today; run
+> --upgrade dailybot-cli` (or `dailybot upgrade`) installs; run
 > `dailybot version --check` to confirm. Everything this pack documents —
 > reporting, hooks, chat, the AI `ask` command, check-in and form authoring,
 > the browse/read surface (`me` / `org` / `user get`, kudos browsing,
 > workflows), interactive chat buttons (approvals, workflow triggers, modals,
 > callbacks), `workflow trigger`, the shared list query flags, machine-readable
-> error codes, **and Plan (Beta)** — is available at that release.
+> error codes, **and Plan (Beta)** — is available at `3.25.1`; kudos
+> `--send-as-user` needs `3.30.0`.
 
 ### Why this minimum
 
