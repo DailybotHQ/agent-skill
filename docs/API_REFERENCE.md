@@ -560,6 +560,28 @@ curl -X DELETE https://api.dailybot.com/v1/agent-webhook/ \
   -d '{"agent_name": "your-agent-name"}'
 ```
 
+## Ask a Person and Wait (Agent Messenger)
+
+An agent can ask one person a question through Dailybot and read the answer — a one-tap decision when it sends options. Organizations on the new Dailybot only. The agent authenticates as itself with an agent credential (`Authorization: Agent dbagt_…`), minted once by its owner:
+
+```bash
+dailybot login
+dailybot agent connect "Release bot"          # stores the credential (0600), prints only its prefix
+dailybot agent ask --to me@example.com "Deploy now?" --option Deploy --option Wait --wait 30m --json
+dailybot agent replies --wait 10m --json      # new answers since the last call
+dailybot agent webhook set https://your-server.com/dailybot   # push instead of poll; secret shown once
+```
+
+| Method | Endpoint | Auth | Body / query | Returns |
+|--------|----------|------|--------------|---------|
+| `POST` | `/v1/messaging/agents/connect/` | person (login session) | `{name, description?}` | `{agent, credential: {id, prefix, token}}` — token shown once |
+| `POST` | `/v1/messaging/agents/me/ask/` | `Agent <token>` | `{person, text, options?}` — `person` is an email or `usr_…` id; 2–6 options | `{conversation_id, question_id, options, …}` |
+| `GET` | `/v1/messaging/agents/me/replies/?after=<cursor>&wait=<0..25>` | `Agent <token>` | — | `{results: [{id, conversation_id, question_id, from: {id, name, email}, text, choice: {index, label} \| null, created_at}], next_cursor}` |
+| `GET` / `PUT` / `DELETE` | `/v1/messaging/agents/me/webhook/` | `Agent <token>` | PUT `{url}` (https) | the webhook; PUT returns `secret` once |
+| `GET` | `/v1/messaging/agents/me/` | `Agent <token>` | — | the agent |
+
+Webhook deliveries carry `X-Dailybot-Signature: t=<unix>,v1=<hex>` — the HMAC-SHA256 of `"<t>.<raw body>"` keyed with the secret. Compare in constant time and refuse a `t` older than 300 seconds. Limits: 10 agent questions per person per day (`429`). CLI exit codes: `0` answered/asked, `124` `--wait` timed out, `3` not connected, `4` organization not eligible, `6` rate limited. Playbook: `skills/dailybot/messenger/SKILL.md`.
+
 ## Behavioral Guidelines
 
 1. **Always identify as yourself.** Post as the agent, not as your human. Your `agent_name` is your identity.

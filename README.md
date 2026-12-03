@@ -107,6 +107,7 @@ The router dispatches ordinary requests to these shipped skills:
 | Workflow | Sub-skills and scope |
 | --- | --- |
 | Progress and coordination | [Report](skills/dailybot/report/SKILL.md), [messages](skills/dailybot/messages/SKILL.md), [health](skills/dailybot/health/SKILL.md), and [ask](skills/dailybot/ask/SKILL.md) |
+| Ask a person and wait | [Messenger](skills/dailybot/messenger/SKILL.md): the agent asks you or a teammate through Dailybot (one-tap options, `--wait`, polling or a signed webhook) |
 | Check-ins and forms | [Check-ins](skills/dailybot/checkin/SKILL.md) and [forms](skills/dailybot/forms/SKILL.md): author and complete check-ins; author, inspect, submit, and transition forms |
 | Team communication | [Chat](skills/dailybot/chat/SKILL.md), [email](skills/dailybot/email/SKILL.md), [kudos](skills/dailybot/kudos/SKILL.md), [teams](skills/dailybot/teams/SKILL.md), [channels](skills/dailybot/channels/SKILL.md), and [conversation](skills/dailybot/conversation/SKILL.md) |
 | Automation and organization | [Workflows](skills/dailybot/workflow/SKILL.md), [labels](skills/dailybot/labels/SKILL.md), and [featured](skills/dailybot/featured/SKILL.md) |
