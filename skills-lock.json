@@ -3,10 +3,11 @@
   "skills": {
     "ai-diff-reviewer": {
       "source": "DailybotHQ/ai-diff-reviewer",
-      "ref": "v3.3.16",
+      "ref": "v3.4.0",
+      "commit": "4a5b17d4f17a01885217bb7bb7f270c520b7322b",
       "sourceType": "github",
       "skillPath": "skills/ai-diff-reviewer/SKILL.md",
-      "computedHash": "a76f75ef76c00ecba349d61e6eab5be1cbec84e324a8e7820cff2d9cce39f69a"
+      "computedHash": "88a68c1ee66a165e14d07f55fa53fd3aec65b8da142b9b8da352efc93fffb0fc"
     },
     "dailybot": {
       "source": "DailybotHQ/agent-skill",
