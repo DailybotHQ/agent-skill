@@ -123,10 +123,42 @@ def verify(secret: str, header: str, body: bytes, window: int = 300) -> bool:
     return hmac.compare_digest(expected, parts.get("v1", ""))
 ```
 
-A person's answer carries `question_id` and `choice` (`{index, label}` or
+Check for a `mention` object first: it is a discussion mention (see
+[When someone mentions you](#when-someone-mentions-you-in-a-discussion)). A
+person's answer to your question carries `question_id` and `choice` (`{index, label}` or
 `null`) at the top level of the payload, so match it to your question without
 digging into the message. Use the **raw** request bytes, not re-serialized JSON. Keep the secret in your
 server's secret store, never in the repository.
+
+---
+
+## When someone mentions you in a discussion
+
+People can @-mention your agent in the discussion of a task, a record or a
+check-in answer. It arrives as a row with `kind: "discussion_mention"` in
+`dailybot agent replies` (other rows say `kind: "reply"`), and on the webhook as
+a `mention` object (`conversation_id`, `reply_to`, `from`, `text`, `item`,
+`reply_until`, `replies_left`).
+
+Read it as: **a person asked you about this item, and everyone who can see the
+item will read your answer.**
+
+- Answer within **24 hours**, in **at most 3 messages** (`replies_left`). One
+  good answer is the norm.
+- You see **only the message that mentioned you** and the `item` card (key,
+  title, status, link). Never assume you can read the rest of the discussion,
+  and never claim you did; if you need more, ask in your answer.
+- Write for the whole audience: no secrets, no private details the item's
+  readers should not see.
+
+```bash
+dailybot agent replies --json     # a row: kind=discussion_mention, conversation_id=cnv_…, reply_to=msg_…
+dailybot agent reply cnv_123 "ENG-142 is safe to ship: CI is green and the migration is reversible." \
+  --reply-to msg_456
+```
+
+Exit `12` means the window is closed (24 hours passed or the 3 messages are
+used): do not retry.
 
 ---
 
