@@ -260,7 +260,7 @@ the full step-by-step workflow.
 | "report this to Dailybot", "send a Dailybot update", "let my team know what we built" | **Report** → read [`report/SKILL.md`](report/SKILL.md) |
 | "ask Dailybot …", "query the Dailybot AI", "what does Dailybot say about …", "have Dailybot summarize my check-ins" | **Ask** → read [`ask/SKILL.md`](ask/SKILL.md) |
 | "check messages", "do I have messages?", "what should I work on?", "any instructions?" | **Messages** → read [`messages/SKILL.md`](messages/SKILL.md) |
-| "use Dailybot to message me", "ask me on Dailybot before you deploy", "ping me if you get stuck", "wait for my answer on Dailybot", "ask Jane whether to merge", "someone mentioned the agent in a discussion", "answer that mention" | **Messenger** → read [`messenger/SKILL.md`](messenger/SKILL.md) |
+| "use Dailybot to message me", "ask me on Dailybot before you deploy", "ping me if you get stuck", "wait for my answer on Dailybot", "ask Jane whether to merge", "someone mentioned the agent in a discussion", "answer that mention", "a person asked the agent through Dailybot" | **Messenger** → read [`messenger/SKILL.md`](messenger/SKILL.md) |
 | "email this to Alice", "send an email", "send a summary to the team" | **Email** → read [`email/SKILL.md`](email/SKILL.md) |
 | "go online", "announce status", "health check" | **Health** → read [`health/SKILL.md`](health/SKILL.md) |
 | "complete my check-in", "fill in my standup", "check-in status", "what does my standup ask?", "check-in history", "edit / reset my check-in", "submit my standup for yesterday" | **Checkin** → read [`checkin/SKILL.md`](checkin/SKILL.md) |
