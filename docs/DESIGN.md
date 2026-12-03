@@ -241,6 +241,7 @@ agent-skill/
     ├── shared/                            ← auth.md, context.sh, http-fallback.md, list-query-and-errors.md, …
     ├── report/                            ← progress reporting + auto-activation
     ├── messages/SKILL.md
+    ├── messenger/SKILL.md                  ← agent asks a person and reads the answer (agent connect / ask / replies)
     ├── email/SKILL.md
     ├── health/SKILL.md
     ├── checkin/SKILL.md

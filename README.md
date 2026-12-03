@@ -30,7 +30,8 @@ Then ask your coding agent: **"Set up Dailybot and report this work."** It
 shows any proposed CLI installation before asking for consent, guides login,
 and offers optional reporting triggers/hooks separately. The pack baseline
 is `dailybot-cli >= 3.9.0`; Dailybot Plan commands require `>= 3.25.0`, and
-giving kudos in another member's name (`kudos give --send-as-user`) requires `>= 3.30.0`.
+giving kudos in another member's name (`kudos give --send-as-user`) requires `>= 3.30.0`,
+and the messenger (`agent connect` / `ask` / `replies`) requires `>= 3.31.0`.
 
 With the CLI already installed, the first checks are:
 
@@ -107,6 +108,7 @@ The router dispatches ordinary requests to these shipped skills:
 | Workflow | Sub-skills and scope |
 | --- | --- |
 | Progress and coordination | [Report](skills/dailybot/report/SKILL.md), [messages](skills/dailybot/messages/SKILL.md), [health](skills/dailybot/health/SKILL.md), and [ask](skills/dailybot/ask/SKILL.md) |
+| Ask a person and wait | [Messenger](skills/dailybot/messenger/SKILL.md): the agent asks you or a teammate through Dailybot (one-tap options, `--wait`, polling or a signed webhook) |
 | Check-ins and forms | [Check-ins](skills/dailybot/checkin/SKILL.md) and [forms](skills/dailybot/forms/SKILL.md): author and complete check-ins; author, inspect, submit, and transition forms |
 | Team communication | [Chat](skills/dailybot/chat/SKILL.md), [email](skills/dailybot/email/SKILL.md), [kudos](skills/dailybot/kudos/SKILL.md), [teams](skills/dailybot/teams/SKILL.md), [channels](skills/dailybot/channels/SKILL.md), and [conversation](skills/dailybot/conversation/SKILL.md) |
 | Automation and organization | [Workflows](skills/dailybot/workflow/SKILL.md), [labels](skills/dailybot/labels/SKILL.md), and [featured](skills/dailybot/featured/SKILL.md) |
