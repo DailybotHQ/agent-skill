@@ -29,7 +29,8 @@ npx skills add DailybotHQ/agent-skill@v3.23.12
 Then ask your coding agent: **"Set up Dailybot and report this work."** It
 shows any proposed CLI installation before asking for consent, guides login,
 and offers optional reporting triggers/hooks separately. The pack baseline
-is `dailybot-cli >= 3.9.0`; Dailybot Plan commands require `>= 3.25.0`.
+is `dailybot-cli >= 3.9.0`; Dailybot Plan commands require `>= 3.25.0`, and
+giving kudos in another member's name (`kudos give --send-as-user`) requires `>= 3.30.0`.
 
 With the CLI already installed, the first checks are:
 

@@ -79,7 +79,7 @@ Seventeen coordinated capabilities, with smart routing between them:
 | **Conversations** | `dailybot-conversation` | Developer wants to **open (or reuse) a Slack group DM** that includes the Dailybot bot plus named teammates — then optionally post a report to it in the same call (`conversation open -u … -m …`). Idempotent (same people → same channel). Slack only, org-admin only |
 | **Health & status** | `dailybot-health` | Long-running sessions; periodic heartbeats |
 | **Check-ins** | `dailybot-checkin` | Full check-in lifecycle: list/status, complete, inspect questions, history (now `--search`-able), edit, reset, backfill/future-date — **plus authoring**: create/configure a check-in (schedule, participants, reminders, privacy, smart/AI) and manage its questions |
-| **Kudos** | `dailybot-kudos` | Recognize a teammate or a whole team — **plus browsing (read)**: `kudos list` the recognition feed (filter received/given), `kudos org` the whole org's feed (admin-only), and `kudos wall-of-fame` leaderboard |
+| **Kudos** | `dailybot-kudos` | Recognize a teammate or a whole team (org admins can also give it **in another member's name** with `--send-as-user`, only on explicit request, CLI >= 3.30.0) — **plus browsing (read)**: `kudos list` the recognition feed (filter received/given), `kudos org` the whole org's feed (admin-only), and `kudos wall-of-fame` leaderboard |
 | **Teams** | `dailybot-teams` | List teams, inspect members, resolve a team name → UUID (used as a resolver by other skills) — **plus account context**: `dailybot me` (who am I / role), `dailybot org` (which org), and `dailybot user get` (one user's profile) |
 | **Forms** | `dailybot-forms` | List, submit, update, or transition forms — including workflow-state forms with audience permissions (`form list` is now **org-scoped** by default, with `--mine` to narrow to your own; list + responses support pagination / search / date filters) — **plus authoring**: create/configure a form (workflow states, permissions, anonymous/public/approval, ChatOps command) and manage its questions |
 | **Workflows** | `dailybot-workflow` | Developer wants to **read or trigger** the org's workflows — `workflow list` (paginated/searchable, with `--filter api_trigger`), `workflow get`, and `workflow trigger` (fire an API-triggerable workflow with an optional JSON payload). Creating/editing workflows is web-app only. Plan-gated |
@@ -109,21 +109,24 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > **`dailybot-tasks` (Plan) needs `>= 3.25.0`**: every Plan command lives under
 > `dailybot plan`. If `dailybot plan tasks status` says there is no such command,
 > run `dailybot upgrade`.
-> **Recommended install / upgrade target: latest release (`3.25.1`)** —
+> **Kudos `--send-as-user` (give kudos in another member's name, org admins only)
+> needs `>= 3.30.0`.** Every other kudos command is in the baseline.
+> **Recommended install / upgrade target: latest release** —
 > `dailybot upgrade` (or `pip install --upgrade dailybot-cli`) always satisfies
 > both floors and picks up the guest/role refusal wording agents should surface.
 >
 > Requires **Python >= 3.10**. The wheel is `py3-none-any` (pure Python), MIT-licensed.
 >
-> **Current published version: `dailybot-cli 3.25.1`** on
+> **Latest published version:** see
 > [PyPI](https://pypi.org/project/dailybot-cli/) — what `pip install
-> --upgrade dailybot-cli` (or `dailybot upgrade`) installs today; run
+> --upgrade dailybot-cli` (or `dailybot upgrade`) installs; run
 > `dailybot version --check` to confirm. Everything this pack documents —
 > reporting, hooks, chat, the AI `ask` command, check-in and form authoring,
 > the browse/read surface (`me` / `org` / `user get`, kudos browsing,
 > workflows), interactive chat buttons (approvals, workflow triggers, modals,
 > callbacks), `workflow trigger`, the shared list query flags, machine-readable
-> error codes, **and Plan (Beta)** — is available at that release.
+> error codes, **and Plan (Beta)** — is available at `3.25.1`; kudos
+> `--send-as-user` needs `3.30.0`.
 
 ### Why this minimum
 
@@ -267,6 +270,7 @@ the full step-by-step workflow.
 | "list / search / browse my forms (or kudos, or workflows) with pagination", "only the first N", "since last week", "grep for retro" | The matching sub-skill — all share [`shared/list-query-and-errors.md`](shared/list-query-and-errors.md) for the query flags |
 | "who am I?", "what's my role?", "which org am I in?", "show a user's profile" | **Teams** → read [`teams/SKILL.md`](teams/SKILL.md) § Step 4.5 (`me` / `org` / `user get`) |
 | "browse kudos", "kudos I received / gave", "org kudos stats", "who's on the wall of fame?" | **Kudos** → read [`kudos/SKILL.md`](kudos/SKILL.md) § Browsing kudos |
+| "give Jane kudos from Alex", "send the kudo in Maria's name", "kudos de parte de Alex" | **Kudos** → read [`kudos/SKILL.md`](kudos/SKILL.md) § Give kudos in another member's name (`--send-as-user`, admin-only) |
 | "add a label to a form / check-in / workflow", "tag this standup with Sprint", "assign organization labels" | **Labels** → read [`labels/SKILL.md`](labels/SKILL.md) |
 | "list my workflows", "show workflows", "what's in workflow X?" | **Workflows** → read [`workflow/SKILL.md`](workflow/SKILL.md) |
 | "list organization labels", "create a label", "archive label X", "labels entitlement" | **Labels** → read [`labels/SKILL.md`](labels/SKILL.md) |
