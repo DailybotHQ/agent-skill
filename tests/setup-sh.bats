@@ -40,6 +40,10 @@ teardown() {
     [ -L "$FAKE_HOME/.claude/skills/dailybot-teams" ]
     [ -L "$FAKE_HOME/.claude/skills/dailybot-forms" ]
     [ -L "$FAKE_HOME/.claude/skills/dailybot-chat" ]
+    [ -L "$FAKE_HOME/.claude/skills/dailybot-ask" ]
+    [ -L "$FAKE_HOME/.claude/skills/dailybot-labels" ]
+    [ -L "$FAKE_HOME/.claude/skills/dailybot-featured" ]
+    [ -L "$FAKE_HOME/.claude/skills/dailybot-messenger" ]
 }
 
 @test "is idempotent: running twice produces same symlinks without error" {
