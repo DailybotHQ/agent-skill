@@ -745,7 +745,7 @@ dailybot kudos give --to <user-uuid> --message "Thanks for the help." --yes
 
 **Safety:** Self-kudos returns exit code `4`. Ambiguous names return exit code `2` with matches listed.
 
-**In another member's name:** with `--send-as-user`, the kudos rules (no kudos to yourself, daily limits) apply to the named member. Refusals: `403 org_admin_required` (nothing is created), `400 send_as_user_invalid_uuid`, `400 send_as_user_not_found` (not an active member of your organization), `400 send_as_user_conflict` (sent with `by_dailybot`). Use it only when the developer explicitly asks.
+**In another member's name:** with `--send-as-user`, the kudos rules (no kudos to yourself, daily limits) apply to the named member. Refusals: `403 org_admin_required` (nothing is created), `400 send_as_user_invalid_uuid`, `400 send_as_user_not_found` (not an active member of your organization), `400 send_as_user_conflict` (sent with `by_dailybot` or `is_anonymous`). Use it only when the developer explicitly asks.
 
 ### `dailybot user list`
 

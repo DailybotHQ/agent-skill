@@ -344,7 +344,7 @@ The server's `{detail, code}` 4xx shape is surfaced verbatim in `--json` mode as
 | `4`  | `org_admin_required` | `--send-as-user` from a caller who is not an org admin. Nothing was created. | "Giving kudos in someone else's name needs an organization admin. Nothing was sent." Do not retry without the flag unless the developer asks. |
 | `2`  | `send_as_user_invalid_uuid` | `--send-as-user` is not a UUID. | Ask for the member's UUID (`dailybot user list`). |
 | `2`  | `send_as_user_not_found` | No active member of the caller's organization has that UUID. | "That member isn't active in your organization." Confirm the UUID with `dailybot user list`. |
-| `2`  | `send_as_user_conflict` | `send_as_user` was sent together with `by_dailybot`, a body field that credits the kudos to Dailybot itself. Agents never set `by_dailybot`; the CLI never sends it. | Remove `by_dailybot` from the body. |
+| `2`  | `send_as_user_conflict` | `send_as_user` was sent together with `by_dailybot` (a body field that credits the kudos to Dailybot itself) or `is_anonymous` (a kudos given in someone's name can't hide its sender). The CLI sends neither. | Remove `by_dailybot` / `is_anonymous` from the body. |
 | (any 4xx) | (other) | Other server error | Surface the `detail` text verbatim. |
 
 ### Safety constraints
@@ -487,7 +487,7 @@ curl -s -X POST \
   }'
 ```
 
-Same rules as the CLI flag: an org admin's key, an active member, only on the developer's explicit request. Don't add `by_dailybot` (a field that credits the kudos to Dailybot itself) alongside it: that is `400 send_as_user_conflict`.
+Same rules as the CLI flag: an org admin's key, an active member, only on the developer's explicit request. Don't add `by_dailybot` (a field that credits the kudos to Dailybot itself) or `is_anonymous` alongside it: a kudos given in someone's name always shows its sender, so either one is `400 send_as_user_conflict`.
 
 ### Send kudos to both (users + teams in one list)
 
