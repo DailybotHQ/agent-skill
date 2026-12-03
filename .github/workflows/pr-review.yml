@@ -201,7 +201,7 @@ jobs:
       # skill — the moving @v3 alias could change prompts/default.md while the
       # local skill stays behind, silently breaking the parity claim above.
       # Bump this pin and the vendored skill together, in one PR.
-      - uses: DailybotHQ/ai-diff-reviewer@v3.3.16
+      - uses: DailybotHQ/ai-diff-reviewer@v3.4.0
         with:
           # Grok, not Cursor. The Cursor CLI exposes no turn-count flag, so its
           # only bound is the action's 900 s invocation timeout — and under v3
@@ -234,7 +234,9 @@ jobs:
           # a review that stops at its cap `incomplete`, which is RED under
           # block-on-critical — and large sub-skill PRs (the Tasks pack) are
           # expected to need more than the 40-turn tier. A cap is not a target:
-          # small diffs still finish in a few turns.
+          # small diffs still finish in a few turns. From v3.4.0 the Action
+          # tells grok this budget and asks for findings by turn 48; a manual
+          # cap is a fixed ceiling, so there is no doubled retry.
           agent-max-turns: 60
           # v3 verified criticals (BC-07): a claimed critical blocks only once
           # a second, code-grounded pass confirms it; unconfirmed claims stay
