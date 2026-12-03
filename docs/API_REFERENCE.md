@@ -560,6 +560,28 @@ curl -X DELETE https://api.dailybot.com/v1/agent-webhook/ \
   -d '{"agent_name": "your-agent-name"}'
 ```
 
+## Ask a Person and Wait (Agent Messenger)
+
+An agent can ask one person a question through Dailybot and read the answer — a one-tap decision when it sends options. Organizations on the new Dailybot only. The agent authenticates as itself with an agent credential (`Authorization: Agent dbagt_…`), minted once by its owner:
+
+```bash
+dailybot login
+dailybot agent connect "Release bot"          # stores the credential (0600), prints only its prefix
+dailybot agent ask --to me@example.com "Deploy now?" --option Deploy --option Wait --wait 30m --json
+dailybot agent replies --wait 10m --json      # new answers since the last call
+dailybot agent webhook set https://your-server.com/dailybot   # push instead of poll; secret shown once
+```
+
+| Method | Endpoint | Auth | Body / query | Returns |
+|--------|----------|------|--------------|---------|
+| `POST` | `/v1/messaging/agents/connect/` | person (login session) | `{name, description?}` | `{agent, credential: {id, prefix, token}}` — token shown once |
+| `POST` | `/v1/messaging/agents/me/ask/` | `Agent <token>` | `{person, text, options?}` — `person` is an email or `usr_…` id; 2–6 options | `{conversation_id, question_id, options, …}` |
+| `GET` | `/v1/messaging/agents/me/replies/?after=<cursor>&wait=<0..25>` | `Agent <token>` | — | `{results: [{id, conversation_id, question_id, from: {id, name, email}, text, choice: {index, label} \| null, created_at}], next_cursor}` |
+| `GET` / `PUT` / `DELETE` | `/v1/messaging/agents/me/webhook/` | `Agent <token>` | PUT `{url}` (https) | the webhook; PUT returns `secret` once |
+| `GET` | `/v1/messaging/agents/me/` | `Agent <token>` | — | the agent |
+
+A person's answer delivered to the webhook carries top-level `question_id` and `choice`. Webhook deliveries carry `X-Dailybot-Signature: t=<unix>,v1=<hex>` — the HMAC-SHA256 of `"<t>.<raw body>"` keyed with the secret. Compare in constant time and refuse a `t` older than 300 seconds. Limits: 10 agent questions per person per day (`429`). CLI exit codes for `agent ask`: `0` answered/asked, `124` `--wait` timed out, `3` not connected or credential refused, `4` organization not eligible (`code` `feature_disabled`), `6` rate limited. For `agent connect`: `0` connected, `2` name taken by another person's agent, `3` not signed in, `4` organization not eligible (`feature_disabled`) or agent paused (other codes). Requires `dailybot-cli >= 3.31.0`. Playbook: `skills/dailybot/messenger/SKILL.md`.
+
 ## Behavioral Guidelines
 
 1. **Always identify as yourself.** Post as the agent, not as your human. Your `agent_name` is your identity.
@@ -1075,7 +1097,7 @@ Beyond agent-specific endpoints, your API key gives you access to the full Daily
 | `GET /v1/users/` | List team members |
 | `GET /v1/teams/` | List teams |
 | `GET /v1/organization/` | Get organization info |
-| `POST /v1/send-message/` | Send a bot message to a chat platform (Slack, Teams, Discord, Google Chat). Accepts `X-API-KEY` **or** `Authorization: Bearer` (login session, role-scoped). Targets `target_users` / `target_channels` / `target_teams`; optional `thread_responses[]` (≤10) posts replies inside the parent's thread in the same call; passing `bot_message_id` edits that message (parent or reply). Exposed in the CLI as `dailybot chat send` / `dailybot chat update` (introduced in [`1.13.0`](https://github.com/DailybotHQ/cli/releases/tag/v1.13.0); latest on [PyPI](https://pypi.org/project/dailybot-cli/)) and in the `dailybot-chat` sub-skill. |
+| `POST /v1/send-message/` | Send a bot message to a chat platform (Slack, Teams, Discord, Google Chat). Accepts `X-API-KEY` **or** `Authorization: Bearer` (login session, role-scoped). Targets `target_users` / `target_channels` / `target_teams`; optional `thread_responses[]` (≤10) posts replies inside the parent's thread in the same call; passing `bot_message_id` edits that message (parent or reply) — only an id a send returned; omit it for a new message, and a made-up id is refused (`400 unknown_bot_message_id`). Exposed in the CLI as `dailybot chat send` / `dailybot chat update` (introduced in [`1.13.0`](https://github.com/DailybotHQ/cli/releases/tag/v1.13.0); latest on [PyPI](https://pypi.org/project/dailybot-cli/)) and in the `dailybot-chat` sub-skill. |
 | `POST /v1/open-conversation/` | Open (or idempotently reuse) a private **Slack group DM** (MPIM) that includes the Dailybot bot plus the given users. Body `{ users_uuids: [...] }` → `{ channel }`. Accepts `X-API-KEY` **or** `Authorization: Bearer`. **Slack only** (`406 open_conversation_not_supported` otherwise), **org-admin only** (`403`). Exposed in the CLI as `dailybot conversation open` (introduced in [`3.2.0`](https://github.com/DailybotHQ/cli/releases/tag/v3.2.0)) and in the `dailybot-conversation` sub-skill; `-m/--message` chains a `group_chat` `send-message`. |
 | `POST /v1/send-email/` | Send an email |
 | `GET /v1/followups/` | List daily standups |

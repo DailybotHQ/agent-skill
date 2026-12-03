@@ -67,7 +67,7 @@ machine — permissions, consent guarantees, and a self-audit you can run — is
 
 ## What it does
 
-Seventeen coordinated capabilities, with smart routing between them:
+Eighteen coordinated capabilities, with smart routing between them:
 
 | Capability | Sub-skill | When it fires |
 |------------|-----------|---------------|
@@ -77,6 +77,7 @@ Seventeen coordinated capabilities, with smart routing between them:
 | **Email** | `dailybot-email` | Explicit user request, with mandatory pre-send safety checks |
 | **Chat** | `dailybot-chat` | Developer wants to send / edit a bot message on Slack, Teams, Discord, or Google Chat — to a channel, DMs, or whole team. Supports report-style threads (headline + replies in one call), editing the parent or any reply afterward, and **sending as a user's identity** (`--send-as-user` / `--send-as-me`; Slack, admin-only) |
 | **Conversations** | `dailybot-conversation` | Developer wants to **open (or reuse) a Slack group DM** that includes the Dailybot bot plus named teammates — then optionally post a report to it in the same call (`conversation open -u … -m …`). Idempotent (same people → same channel). Slack only, org-admin only |
+| **Messenger** | `dailybot-messenger` | The developer asks the agent to message them (or one named teammate) through Dailybot — one question, one-tap options for a decision, `--wait` for the answer, or polling / a signed webhook for later. Confirm each question first; never on the agent's own initiative. One-time `dailybot agent connect`; organizations on the new Dailybot only; CLI >= 3.31.0 |
 | **Health & status** | `dailybot-health` | Long-running sessions; periodic heartbeats |
 | **Check-ins** | `dailybot-checkin` | Full check-in lifecycle: list/status, complete, inspect questions, history (now `--search`-able), edit, reset, backfill/future-date — **plus authoring**: create/configure a check-in (schedule, participants, reminders, privacy, smart/AI) and manage its questions |
 | **Kudos** | `dailybot-kudos` | Recognize a teammate or a whole team (org admins can also give it **in another member's name** with `--send-as-user`, only on explicit request, CLI >= 3.30.0) — **plus browsing (read)**: `kudos list` the recognition feed (filter received/given), `kudos org` the whole org's feed (admin-only), and `kudos wall-of-fame` leaderboard |
@@ -111,6 +112,7 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > run `dailybot upgrade`.
 > **Kudos `--send-as-user` (give kudos in another member's name, org admins only)
 > needs `>= 3.30.0`.** Every other kudos command is in the baseline.
+> **`dailybot-messenger` (`agent connect` / `ask` / `replies`) needs `>= 3.31.0`.**
 > **Recommended install / upgrade target: latest release** —
 > `dailybot upgrade` (or `pip install --upgrade dailybot-cli`) always satisfies
 > both floors and picks up the guest/role refusal wording agents should surface.
@@ -126,7 +128,7 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > workflows), interactive chat buttons (approvals, workflow triggers, modals,
 > callbacks), `workflow trigger`, the shared list query flags, machine-readable
 > error codes, **and Plan (Beta)** — is available at `3.25.1`; kudos
-> `--send-as-user` needs `3.30.0`.
+> `--send-as-user` needs `3.30.0`; the messenger needs `3.31.0`.
 
 ### Why this minimum
 
@@ -259,6 +261,7 @@ the full step-by-step workflow.
 | "report this to Dailybot", "send a Dailybot update", "let my team know what we built" | **Report** → read [`report/SKILL.md`](report/SKILL.md) |
 | "ask Dailybot …", "query the Dailybot AI", "what does Dailybot say about …", "have Dailybot summarize my check-ins" | **Ask** → read [`ask/SKILL.md`](ask/SKILL.md) |
 | "check messages", "do I have messages?", "what should I work on?", "any instructions?" | **Messages** → read [`messages/SKILL.md`](messages/SKILL.md) |
+| "use Dailybot to message me", "ask me on Dailybot before you deploy", "ping me on Dailybot if you get stuck", "wait for my answer on Dailybot", "ask Jane on Dailybot whether to merge" | **Messenger** → read [`messenger/SKILL.md`](messenger/SKILL.md) |
 | "email this to Alice", "send an email", "send a summary to the team" | **Email** → read [`email/SKILL.md`](email/SKILL.md) |
 | "go online", "announce status", "health check" | **Health** → read [`health/SKILL.md`](health/SKILL.md) |
 | "complete my check-in", "fill in my standup", "check-in status", "what does my standup ask?", "check-in history", "edit / reset my check-in", "submit my standup for yesterday" | **Checkin** → read [`checkin/SKILL.md`](checkin/SKILL.md) |
