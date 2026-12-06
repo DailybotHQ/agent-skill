@@ -366,7 +366,7 @@ that's both validation and documentation.
 For non-trivial contributor work (multi-sub-skill changes, install-surface
 edits, anything spanning `skills/dailybot/` + tests + docs), drive the work
 through a Deep Work Plan. This repo vendors the [DWP skill pack](.agents/skills/deepworkplan/)
-at **v8.0.6** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/commands/).
+at **v8.1.0** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/commands/).
 
 | Step | Command | What it does |
 |------|---------|--------------|
@@ -377,7 +377,7 @@ at **v8.0.6** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/comm
 Catalog: [`.agents/docs/skills_agents_catalog.md`](.agents/docs/skills_agents_catalog.md).
 Symlinks: `.claude → .agents`, `.cursor → .agents`.
 
-DWP standard: 8.0.0 (legacy onboarding date not recorded; upgraded 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-25, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18 and 2026-11-19; skill 8.0.6, vendored 2026-11-19 from tag commit `8b348b9`, all 188 files byte-identical to the release `SHA256SUMS`, digest `1f807e4c…`). New plans use the v8 contract (`plan-contract/v8`, loop engineering) by default; existing v7/v6/v5 plans retain their recorded generation and migrate only on an explicit request.
+DWP standard: 8.0.0 (legacy onboarding date not recorded; upgraded 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-25, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19 and 2026-12-06; skill 8.1.0, vendored 2026-12-06 from tag commit `d73ecf2`, all 194 files byte-identical to the release `SHA256SUMS`, digest `d9faaeb4…`). Pack 8.1.0 adds host loops — Claude Code `/loop`, Codex `/goal` and the headless `shared/loop.sh` driver, all stopping on the plan tool's next-action step ([`guide/loops.md`](.agents/skills/deepworkplan/guide/loops.md)). New plans use the v8 contract (`plan-contract/v8`, loop engineering) by default; existing v7/v6/v5 plans retain their recorded generation and migrate only on an explicit request.
 
 **Flow routing.** Explicit planning requests use create; execute/resume requests
 use those flows. Status and verify stay read-only. Ordinary edits do not silently
@@ -402,9 +402,9 @@ execution. Auth stays in the Dailybot skill's own consent flow.
 
 ### Herdr addon (interactive delegation)
 
-Recorded in `.dwp/config.json` as `herdr` `v2.2.1`: a plan that grants
+Recorded in `.dwp/config.json` as `herdr` `v2.4.0`: a plan that grants
 `agent_delegation` may hand one task to an agent in another Herdr pane with
-`herdr-peers ask <machine>:<pane> "…"` (pinned `DailybotHQ/herdr-peers` v2.2.1 by the vendored pack descriptor and the machine install,
+`herdr-peers ask <machine>:<pane> "…"` (pinned `DailybotHQ/herdr-peers` v2.4.0 by the vendored pack descriptor and the machine install,
 protocol 2, native debate sub-skill since v1.1.0, autopilot since v1.2.0 — a
 daemon only a human starts, never started by a message, peer or plan —
 `--loop`, `--notify`, the read-only `plans`/`fleet` verbs and the fleet UI
@@ -414,7 +414,7 @@ since v1.3.0, lead appointment (`--appoint`), the opt-in autopilot brain
 a brain that is never left blocked and the v8 blocker classes since v2.1.0,
 and revive since v2.2.0 — `autopilot --loop --revive`, human-started like every
 daemon flag, launches one fresh agent for a plan whose lead and successors are
-gone, capped per plan and fleet-wide, and since v2.2.1 fail-closed like `--brain` when ak is missing or older than 1.3.0; installed machine-level). Pack 8.0's execute/resume registers open plans with
+gone, capped per plan and fleet-wide, and since v2.2.1 fail-closed like `--brain` when ak is missing or older than 1.3.0, and since v2.4.0 each agent's account and usage on the fleet map, the `pending` list of plans no lead record names, `--loop --handoff` (asks an agent near its usage limit to reach a safe point and hand its work off) and `--loop --adopt` (asks an idle agent of a pending plan to claim it) — human-started like every daemon flag; installed machine-level). Pack 8.0's execute/resume registers open plans with
 the loop via `herdr-peers lead claim` when `HERDR_ENV=1` and herdr is enabled
 — a purely local record. The pack's flows are the only automated writers of
 `.dwp/queue.json` (through `shared/queue.py`); the developer or the plan's
@@ -434,7 +434,7 @@ tooling only — nothing of it ships under `skills/dailybot/`. See
 
 ### AI Diff Reviewer (Flow B — dual-surface)
 
-[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.0` for both the vendored skill and the Action.
+[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.1` for both the vendored skill and the Action.
 
 | Surface | What | How |
 |---------|------|-----|
