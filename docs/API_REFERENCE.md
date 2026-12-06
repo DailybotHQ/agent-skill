@@ -209,7 +209,8 @@ organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `
 `dailybot --version` shows `>= 3.29.6`, resume where it failed with the
 **same** code:
 
-- No organization list was shown: re-run step 3.
+- No organization list was shown: re-run step 3; when it now shows the list,
+  continue with steps 4 and 5 (same code).
 - A list was shown, nothing picked yet: show it again (or re-run step 3 if it is
   gone), let the human pick, then run step 5.
 - An organization was already picked: run step 5.
@@ -221,7 +222,7 @@ plainly that a CLI upgrade is required to sign in and stop (no API key detour:
 free-plan organizations cannot use one).
 
 A `429` on either step is a wait, not a wrong code. Show the CLI's sentence and
-wait as-is, then by code:
+the time it names as-is (what to wait for depends on the code), then:
 
 - `otp_cooldown` (one code per email every 30 seconds), by the step that got it:
   - Step 1: the code already sent is still valid — the wait only limits
@@ -237,6 +238,9 @@ wait as-is, then by code:
   (step 3).
 - Never retry in a loop, and never request a new code during a wait to get
   around it.
+- After any of these, continue the numbered flow from the step you reached: a
+  verified code on a multi-org account shows the organization list, so steps 4
+  and 5 still follow with that same code.
 
 A password change or reset ends every CLI login and browser sign-in for that
 person (API keys keep working): the next command answers that the sign-in ended,

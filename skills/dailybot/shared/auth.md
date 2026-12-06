@@ -319,7 +319,8 @@ step 3 or step 5 fails over the organization even without a list (3.29.4 and
 consent. Only after `dailybot --version` shows `>= 3.29.6`, resume where it
 failed with the **same** code:
 
-- **No organization list was shown:** re-run step 3.
+- **No organization list was shown:** re-run step 3; when it now shows the list,
+  continue with steps 4 and 5 (same code).
 - **A list was shown, nothing picked yet:** show that list again (or re-run
   step 3 if it is no longer at hand), let the developer pick, then run step 5.
 - **An organization was already picked:** run step 5.
@@ -342,7 +343,8 @@ drive it for them — the approval happens in their browser.
   organizations come from step 3, once the code is proven. It does not confirm the account: if no
   code arrives, check the address and spam before trying again.
 - A **429** on either step is a wait, not a wrong code. Show the CLI's sentence
-  and wait time to the developer as-is, then by code:
+  and the time it names to the developer as-is (what to wait for depends on the
+  code), then:
   - `otp_cooldown` (one code per email every 30 seconds), by the step that got
     it:
     - **Step 1:** the code already sent is still valid — the wait only limits
@@ -358,6 +360,9 @@ drive it for them — the approval happens in their browser.
     verify it once (step 3).
   - Never retry in a loop, and never request a new code during a wait to get
     around it.
+  - **After any of these, continue the numbered flow** from the step you reached:
+    a verified code on a multi-org account shows the organization list, so steps
+    4 and 5 still follow with that same code.
 - A password change or reset ends every CLI login and browser sign-in for that
   person (API keys keep working). The next command answers that the sign-in
   ended: run the login again, don't retry.
