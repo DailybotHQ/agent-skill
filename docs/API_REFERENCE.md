@@ -214,12 +214,17 @@ never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`;
 plainly that a CLI upgrade is required to sign in and stop (no API key detour:
 free-plan organizations cannot use one).
 
-A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
-per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
-email for 15 minutes, even if a new code is requested). Show the CLI's sentence
-and wait as-is; after the wait, one more attempt on the same step with the same
-code; request a new code only if none was ever delivered. Never retry in a loop,
-and never request a new code to get around a 429.
+A `429` on either step is a wait, not a wrong code. Show the CLI's sentence and
+wait as-is, then by code:
+
+- `otp_cooldown` (one code per email every 30 seconds): do **not** re-run step 1
+  — it would replace the code already sent. Go on to step 3 with the code in the
+  inbox; request a new one only if the human confirms none arrived.
+- `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if a
+  new code is requested meanwhile): wait out the lock, then request **one** new
+  code and verify it once.
+- Never retry in a loop, and never request a new code during a wait to get
+  around it.
 
 A password change or reset ends every CLI login and browser sign-in for that
 person (API keys keep working): the next command answers that the sign-in ended,

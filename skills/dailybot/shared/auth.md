@@ -287,7 +287,7 @@ continue with the code anyway.)
 instead:
 
 > (If you'd rather do it yourself, run `dailybot login` in your terminal and
-> let me know when you're done.)"
+> let me know when you're done.)
 
 If they prefer to handle it themselves — wait for confirmation, verify with
 `dailybot status --auth` (a paid-plan answer: confirm with `dailybot me`, see
@@ -330,12 +330,17 @@ drive it for them — the approval happens in their browser.
   organization list, whether or not the email has a Dailybot account; the
   organizations come from step 3, once the code is proven. It does not confirm the account: if no
   code arrives, check the address and spam before trying again.
-- A **429** on either step is a wait, not a wrong code: `otp_cooldown` (one
-  code per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes
-  lock the email for 15 minutes, even if a new code is requested). Show the
-  CLI's sentence and wait time to the developer as-is; after the wait, one more attempt on the same step with
-  the same code; request a new code only if none was ever delivered. Never retry
-  in a loop, and never request a new code to get around a 429.
+- A **429** on either step is a wait, not a wrong code. Show the CLI's sentence
+  and wait time to the developer as-is, then by code:
+  - `otp_cooldown` (one code per email every 30 seconds): do **not** re-run
+    step 1 — that would replace the code already sent. Go on to step 3 with the
+    code in the inbox; request a new one only if the developer confirms none
+    arrived.
+  - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even
+    if a new code is requested meanwhile): wait out the lock, then request
+    **one** new code (step 1) and verify it once.
+  - Never retry in a loop, and never request a new code during a wait to get
+    around it.
 - A password change or reset ends every CLI login and browser sign-in for that
   person (API keys keep working). The next command answers that the sign-in
   ended: run the login again, don't retry.
