@@ -414,7 +414,7 @@ since v1.3.0, lead appointment (`--appoint`), the opt-in autopilot brain
 a brain that is never left blocked and the v8 blocker classes since v2.1.0,
 and revive since v2.2.0 — `autopilot --loop --revive`, human-started like every
 daemon flag, launches one fresh agent for a plan whose lead and successors are
-gone, capped per plan and fleet-wide, and since v2.2.1 fail-closed like `--brain` when ak is missing or older than 1.3.0; installed machine-level). Pack 8.0's execute/resume registers open plans with
+gone, capped per plan and fleet-wide, and since v2.2.1 fail-closed like `--brain` when ak is missing or older than 1.3.0, and since v2.4.0 each agent's account and usage on the fleet map, the `pending` list of plans no lead record names, `--loop --handoff` (asks an agent near its usage limit to reach a safe point and hand its work off) and `--loop --adopt` (asks an idle agent of a pending plan to claim it) — human-started like every daemon flag; installed machine-level). Pack 8.0's execute/resume registers open plans with
 the loop via `herdr-peers lead claim` when `HERDR_ENV=1` and herdr is enabled
 — a purely local record. The pack's flows are the only automated writers of
 `.dwp/queue.json` (through `shared/queue.py`); the developer or the plan's
