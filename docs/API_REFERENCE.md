@@ -207,9 +207,14 @@ finish it. If the CLI is still below 3.29.6 and the sign-in runs into the
 organization choice (the list appears, or step 3 or 5 fails over the
 organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent. Only after
 `dailybot --version` shows `>= 3.29.6`, resume where it failed with the
-**same** code: re-run step 3 when no organization list was shown; when a list was
-shown but nothing was picked yet, show it (or re-run step 3 if it is gone), let
-the human pick, then run step 5; run step 5 when one was already picked. If the human
+**same** code:
+
+- No organization list was shown: re-run step 3.
+- A list was shown, nothing picked yet: show it again (or re-run step 3 if it is
+  gone), let the human pick, then run step 5.
+- An organization was already picked: run step 5.
+
+If the human
 declines again or the upgrade did not take, stop — do not loop the offer and
 never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
 plainly that a CLI upgrade is required to sign in and stop (no API key detour:
@@ -222,12 +227,14 @@ wait as-is, then by code:
   - Step 1: the code already sent is still valid — the wait only limits
     requesting another one. Do **not** re-run step 1; right away, ask for the code
     in the inbox (step 2) and verify it once (step 3). Only if the human confirms
-    none arrived, wait out the time shown, then run step 1 once.
+    none arrived, wait out the time shown, then run step 1 once, ask for the new
+    code (step 2), and verify it once (step 3).
   - Step 3 or step 5: after the wait, one more attempt on that same step with the
     same code (and the same `--org` on step 5).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if a
   new code is requested meanwhile): wait out the lock, then request **one** new
-  code and verify it once.
+  code (step 1), ask for that new code in the inbox (step 2), and verify it once
+  (step 3).
 - Never retry in a loop, and never request a new code during a wait to get
   around it.
 

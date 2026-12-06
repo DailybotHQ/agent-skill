@@ -317,10 +317,14 @@ sign-in runs into the organization choice — the list appears at step 4, or
 step 3 or step 5 fails over the organization even without a list (3.29.4 and
 3.29.5 can fail that way) — stop and re-offer `dailybot upgrade` once, with
 consent. Only after `dailybot --version` shows `>= 3.29.6`, resume where it
-failed with the **same** code: re-run step 3 when no organization list was
-shown; when a list was shown but nothing was picked yet, show that list (or
-re-run step 3 if it is no longer at hand), let the developer pick, then step 5;
-when they already picked one, step 5. If they decline again or the upgrade did not take, stop —
+failed with the **same** code:
+
+- **No organization list was shown:** re-run step 3.
+- **A list was shown, nothing picked yet:** show that list again (or re-run
+  step 3 if it is no longer at hand), let the developer pick, then run step 5.
+- **An organization was already picked:** run step 5.
+
+If they decline again or the upgrade did not take, stop —
 do not loop the offer and never re-run step 1. Then, by the version you know:
 on `>= 3.29.0`, offer `dailybot login --device` (the browser finishes the
 organization choice); below `3.29.0`, say plainly that this account needs a CLI
@@ -345,12 +349,13 @@ drive it for them — the approval happens in their browser.
       requesting another one. Do **not** re-run step 1; right away, ask for the
       code in the inbox (step 2) and verify it once (step 3). Only if the
       developer confirms none arrived, wait out the time shown, then run step 1
-      once.
+      once, ask for the new code (step 2), and verify it once (step 3).
     - **Step 3 or step 5:** after the wait, one more attempt on that same step
       with the same code (and the same `--org` on step 5).
   - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even
     if a new code is requested meanwhile): wait out the lock, then request
-    **one** new code (step 1) and verify it once.
+    **one** new code (step 1), ask for that new code in the inbox (step 2), and
+    verify it once (step 3).
   - Never retry in a loop, and never request a new code during a wait to get
     around it.
 - A password change or reset ends every CLI login and browser sign-in for that
