@@ -209,7 +209,7 @@ two seconds.
 
 ## Vendored contributor harness
 
-The contributor-only `.agents/skills/` snapshots are pinned in `skills-lock.json`: DeepWorkPlan v8.1.0 (DWP standard 8.0.0; release `SHA256SUMS` digest `d9faaeb4…`), AI Diff Reviewer v3.4.0, and Dailybot v3.25.1; the pack vendored 2026-12-06, the Dailybot snapshot 2026-12-06, AI Diff Reviewer 2026-12-03. They are installed through exact tag URLs and checked against released source bytes. These trees are separate from the consumer-facing `skills/` source. The addon registry is `.dwp/config.json`; machine availability does not by itself enable an addon.
+The contributor-only `.agents/skills/` snapshots are pinned in `skills-lock.json`: DeepWorkPlan v8.1.0 (DWP standard 8.0.0; release `SHA256SUMS` digest `d9faaeb4…`), AI Diff Reviewer v3.4.1, and Dailybot v3.25.1; the pack vendored 2026-12-06, the Dailybot snapshot 2026-12-06, AI Diff Reviewer 2026-12-06. They are installed through exact tag URLs and checked against released source bytes. These trees are separate from the consumer-facing `skills/` source. The addon registry is `.dwp/config.json`; machine availability does not by itself enable an addon.
 
 ## Project Structure
 

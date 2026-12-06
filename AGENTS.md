@@ -434,7 +434,7 @@ tooling only — nothing of it ships under `skills/dailybot/`. See
 
 ### AI Diff Reviewer (Flow B — dual-surface)
 
-[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.0` for both the vendored skill and the Action.
+[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.1` for both the vendored skill and the Action.
 
 | Surface | What | How |
 |---------|------|-----|

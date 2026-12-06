@@ -30,7 +30,7 @@ Vendored at **v8.1.0** under [`.agents/skills/deepworkplan/`](../skills/deepwork
 
 ## AI Diff Reviewer (vendored from [`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer))
 
-Vendored at **v3.4.0** (the CI Action is pinned to the same tag). Flow B: local + CI gated on the **`Ready`** label.
+Vendored at **v3.4.1** (the CI Action is pinned to the same tag). Flow B: local + CI gated on the **`Ready`** label.
 Extension: [`.review/extension.md`](../../.review/extension.md). Workflow: [`.github/workflows/pr-review.yml`](../../.github/workflows/pr-review.yml). Provider: `grok`. Secret: `XAI_API_KEY`.
 
 | Slug | Procedure | Use when |
