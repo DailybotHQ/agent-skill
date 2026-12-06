@@ -180,7 +180,12 @@ in; skip to Step 3.
 
 ### OTP login (recommended)
 
-Ask the human for their email address, then proceed:
+First run `dailybot --version`. If it is older than `3.29.6`, offer
+`dailybot upgrade` (with consent) **before** requesting a code: whether the
+account has several organizations is only known after the code is verified, and
+a CLI before 3.29.6 cannot finish a multi-org sign-in.
+
+Then ask the human for their email address and proceed:
 
 1. `dailybot login --email=<their-email>`
 2. Ask: "Check your email for a verification code from Dailybot. What's the code?"

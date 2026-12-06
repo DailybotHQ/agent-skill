@@ -248,10 +248,12 @@ dailybot status --auth 2>&1
 
 If already authenticated — skip to "3. Check agent profile."
 
-**A paid-plan message is not a failed login.** On a free-plan organization,
-`dailybot status --auth` can answer that the check needs a paid plan (older
-CLIs word it as "Login session is invalid or expired"). Confirm with
-`dailybot me`: if it shows the developer, they are signed in — continue.
+**A paid-plan message is not a failed login — this applies to every
+`dailybot status --auth` in this file** (this check, and the verify after any
+sign-in). On a free-plan organization it can answer that the check needs a paid
+plan (older CLIs word it as "Login session is invalid or expired"). Confirm with
+`dailybot me`: if it shows the developer, they are signed in — skip to
+"3. Check agent profile." Never start the OTP flow over a valid session.
 
 If not authenticated, guide the developer through login **one step at a
 time**. Most developers already belong to a Dailybot organization through
@@ -280,10 +282,8 @@ you cannot know that in advance.)
 > works over SSH — and let me know when you're done.)"
 
 If they prefer to handle it themselves — wait for confirmation, verify with
-`dailybot status --auth`, continue. If that answers a paid-plan message (or, on
-older CLIs, "Login session is invalid or expired") right after they signed in,
-confirm with `dailybot me` before treating it as failed — never start the OTP
-flow over a valid session.
+`dailybot status --auth` (a paid-plan answer: confirm with `dailybot me`, see
+above), continue.
 
 If they provide their email, proceed one step at a time:
 
@@ -293,7 +293,8 @@ If they provide their email, proceed one step at a time:
 4. If output lists multiple organizations, show the list and ask them to pick one
 5. If needed: `dailybot login --email=<their-email> --code=<their-code> --org=<selected-uuid>`
    — reuse the **same** code; never re-run step 1 here (a new code invalidates it)
-6. Verify: `dailybot status --auth`
+6. Verify: `dailybot status --auth` — a paid-plan answer here is a success:
+   confirm with `dailybot me` (see above); do not request another code
 
 **Multi-org sign-in needs `dailybot-cli >= 3.29.6`.** Dailybot chooses the
 organization when the code is verified, so step 5 cannot finish on any CLI
