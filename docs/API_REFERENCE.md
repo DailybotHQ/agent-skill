@@ -216,18 +216,21 @@ organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `
 - An organization was already picked: run step 5.
 
 If the human
-declines again or the upgrade did not take, stop — do not loop the offer and
-never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
-plainly that a CLI upgrade is required to sign in and stop (no API key detour:
-free-plan organizations cannot use one).
+declines again or the upgrade did not take, stop the code flow: do not loop the
+offer and never re-run step 1. Then, by the version you know: on CLI
+`>= 3.29.0`, offer `dailybot login --device`; below that, say plainly that a CLI
+upgrade is required to sign in and stop (no API key detour: free-plan
+organizations cannot use one).
 
 A `429` on either step is a wait, not a wrong code. Show the CLI's sentence and
 the time it names as-is (what to wait for depends on the code), then:
 
 - `otp_cooldown` (one code per email every 30 seconds), by the step that got it:
   - Step 1: the code already sent is still valid — the wait only limits
-    requesting another one. Do **not** re-run step 1; right away, ask for the code
-    in the inbox (step 2) and verify it once (step 3). Only if the human confirms
+    requesting another one. Do **not** re-run step 1; right away, tell the human
+    that the code in their inbox still works now (the wait only applies if they
+    need a new one), ask for it (step 2) and verify it once (step 3). Only if the
+    human confirms
     none arrived, wait out the time shown, then run step 1 once, ask for the new
     code (step 2), and verify it once (step 3).
   - Step 3 or step 5: after the wait, one more attempt on that same step with the
@@ -934,7 +937,8 @@ A `429` on either door is a wait, not a wrong code. By door and code:
   works now; `retry_after` only limits requesting another one. Only if they confirm none arrived, honor
   `Retry-After` / `retry_after`, then one request-code, ask for the **new** inbox
   code, and one verify.
-- `verify-code` + `otp_cooldown`: honor `Retry-After` / `retry_after`, then one re-POST with the **same body** (the same
+- `verify-code` + `otp_cooldown`: show the 429 `detail` and `retry_after` to the
+  human, honor the wait, then one re-POST with the **same body** (the same
   code, and the same `organization_uuid` when the previous verify had one).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if
   a new code is requested meanwhile): wait out the lock, then one fresh

@@ -103,7 +103,8 @@ A `429` on either door is a wait, not a wrong code. By door and code:
   works now; `retry_after` only limits requesting another one. Only if they confirm none arrived, honor
   `Retry-After` / `retry_after`, then one request-code, ask for the **new** inbox
   code, and one verify.
-- `verify-code` + `otp_cooldown`: honor `Retry-After` / `retry_after`, then one re-POST with the **same body** (the same
+- `verify-code` + `otp_cooldown`: show the 429 `detail` and `retry_after` to the
+  human, honor the wait, then one re-POST with the **same body** (the same
   code, and the same `organization_uuid` when the previous verify had one).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if
   a new code is requested meanwhile): wait out the lock, then one fresh

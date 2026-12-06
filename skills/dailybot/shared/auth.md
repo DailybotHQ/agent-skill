@@ -348,12 +348,12 @@ drive it for them — the approval happens in their browser.
   - `otp_cooldown` (one code per email every 30 seconds), by the step that got
     it:
     - **Step 1:** the code already sent is still valid — the wait only limits
-      requesting another one. Do **not** re-run step 1; right away, ask for the
-      code in the inbox (step 2) and verify it once (step 3). Only if the
-      developer confirms none arrived, wait out the time shown, then run step 1
-      once, ask for the new code (step 2), and verify it once (step 3).
-      Tell the developer so: the code in their inbox still works now; the wait
-      only applies if they need a new one.
+      requesting another one. Do **not** re-run step 1; right away, tell the
+      developer that the code in their inbox still works now (the wait only
+      applies if they need a new one), ask for it (step 2) and verify it once
+      (step 3). Only if the developer confirms none arrived, wait out the time
+      shown, then run step 1 once, ask for the new code (step 2), and verify it
+      once (step 3).
     - **Step 3 or step 5:** after the wait, one more attempt on that same step
       with the same code (and the same `--org` on step 5).
   - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even
