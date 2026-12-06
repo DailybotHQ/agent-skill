@@ -93,6 +93,12 @@ curl -s -X POST https://api.dailybot.com/v1/cli/auth/verify-code/ \
   -d '{"email":"user@example.com","code":"123456","organization_uuid":"<org-uuid>"}'
 ```
 
+A `429` on either door is a wait, not a wrong code: `otp_cooldown` (one code
+per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
+email for 15 minutes, even if a new code is requested). Honor `Retry-After` /
+`retry_after`; never re-POST in a loop and never request a new code to get
+around it.
+
 The token is a Bearer credential (`Authorization: Bearer <token>`). The
 Dailybot web app's cookie session and the refresh cookie used by chat-platform
 sign-ins are separate transports — never needed here.

@@ -193,6 +193,13 @@ per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
 email for 15 minutes, even if a new code is requested). Show the CLI's sentence
 and wait as-is; never retry in a loop or request a new code to get around it.
 
+A password change or reset ends every CLI login and browser sign-in for that
+person (API keys keep working): the next command answers that the sign-in ended,
+so run the login again instead of retrying. And a paid-plan answer from
+`dailybot status --auth` on a free-plan organization is not a failed login
+(older CLIs word it as "Login session is invalid or expired"): confirm with
+`dailybot me`.
+
 ### API key alternative
 
 If the human already has an API key:
