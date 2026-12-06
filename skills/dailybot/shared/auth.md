@@ -279,9 +279,12 @@ continue with the code anyway.)
 >
 > **What email address do you use for Dailybot?**
 >
-> (If you'd rather do it yourself, run `dailybot login` in your terminal — or
-> `dailybot login --device` to approve the sign-in in your browser, which also
-> works over SSH — and let me know when you're done.)"
+> (If you'd rather do it yourself, run `dailybot login` in your terminal — or,
+> on CLI `>= 3.29.0`, `dailybot login --device` to approve the sign-in in your
+> browser, which also works over SSH — and let me know when you're done.)"
+
+Leave the `--device` clause out when the version you just checked is below
+`3.29.0`.
 
 If they prefer to handle it themselves — wait for confirmation, verify with
 `dailybot status --auth` (a paid-plan answer: confirm with `dailybot me`, see
@@ -305,8 +308,11 @@ the organization list appears at step 4 and the CLI is still below 3.29.6 (the
 upgrade was declined earlier), stop and re-offer `dailybot upgrade` once, with
 consent. Run step 5 with the **same** code only after `dailybot --version`
 shows `>= 3.29.6`. If they decline again or the upgrade did not take, stop —
-do not loop the offer and never re-run step 1. Offer `dailybot login --device`
-instead (CLI `>= 3.29.0`), which signs in through the browser.
+do not loop the offer and never re-run step 1. Then, by the version you know:
+on `>= 3.29.0`, offer `dailybot login --device` (the browser finishes the
+organization choice); below `3.29.0`, say that this account needs an upgrade to
+sign in, offer the API key alternative below, and stop without suggesting a
+command the CLI does not have.
 
 `dailybot login --device` prints a link and a short code to approve in any
 browser where the developer uses Dailybot (it works over SSH). Do not try to

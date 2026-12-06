@@ -50,7 +50,7 @@ curl -s -X GET "https://api.dailybot.com/v1/<endpoint>/?<query_params>" \
 
 - **401 Unauthorized** — API key is invalid or expired. Ask the developer for a new key.
 - **403 Forbidden** — API key doesn't have the required scope. Check key permissions.
-- **429 Too Many Requests** — Rate limited. Slow down. Do not retry in a tight loop.
+- **429 Too Many Requests** — Rate limited. Slow down. Do not retry in a tight loop. On the sign-in (OTP) doors a 429 is a specific wait — see [Obtaining a Bearer token programmatically](#obtaining-a-bearer-token-programmatically).
 - **Network failure** — Warn briefly and continue with primary work. Do not enter a diagnostic loop.
 
 All HTTP calls should be non-blocking. If a call fails, warn the developer and move on.
