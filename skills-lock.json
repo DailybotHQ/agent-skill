@@ -11,19 +11,19 @@
     },
     "dailybot": {
       "source": "DailybotHQ/agent-skill",
-      "ref": "v3.25.1",
-      "commit": "afc2b6f1ec0a9f570f5ef4df1e63a147125e124b",
+      "ref": "v3.25.2",
+      "commit": "bee73ab6874a8a1f2e0d202b38fa920fa714995e",
       "sourceType": "github",
       "skillPath": "skills/dailybot/SKILL.md",
-      "computedHash": "3d241c9140cb6ba9d89f03b1699e64940f39a1f885d64842bb67c00cbffb0821"
+      "computedHash": "f87b420624467a35795b1c79f9ac9061ddf33d9e2bbd3109c36a4c2bb3fdb7ba"
     },
     "deepworkplan": {
       "source": "DailybotHQ/deepworkplan-skill",
-      "ref": "v8.1.0",
-      "commit": "d73ecf2eb4bc90be185aefcdd4ab777431917e7a",
+      "ref": "v8.1.2",
+      "commit": "4cce02b750d0698704f821798f305bf4fc28a746",
       "sourceType": "github",
       "skillPath": "skills/deepworkplan/SKILL.md",
-      "computedHash": "6184502d0b0dd21cd00babeffe4256e0c49a3261a516cf7bfc9559966817b2a4"
+      "computedHash": "b1e207512276af5c59bb185d2c238516dce59e9673e0cc793101a0923d1a872d"
     }
   }
 }
