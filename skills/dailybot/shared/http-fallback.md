@@ -73,7 +73,8 @@ The Bearer token is obtained via the OTP login flow (see
 ### Obtaining a Bearer token programmatically
 
 ```bash
-# Step 1 — request OTP (any organization list in the answer is informational)
+# Step 1 — request OTP (always the same sentence and an empty organization list;
+# the organizations come from step 2, once the code is proven)
 curl -s -X POST https://api.dailybot.com/v1/cli/auth/request-code/ \
   -H "Content-Type: application/json" \
   -d '{"email":"user@example.com"}'

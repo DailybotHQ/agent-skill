@@ -280,8 +280,8 @@ If they provide their email, proceed one step at a time:
 6. Verify: `dailybot status --auth`
 
 **Multi-org sign-in needs `dailybot-cli >= 3.29.6`.** Dailybot chooses the
-organization when the code is verified, so step 5 cannot finish on 3.29.3 or
-older. Check `dailybot --version` before step 1; if it is older, offer
+organization when the code is verified, so step 5 cannot finish on any CLI
+before 3.29.6. Check `dailybot --version` before step 1; if it is older, offer
 `dailybot upgrade` (with consent) first. Single-organization accounts are
 unaffected.
 
@@ -292,8 +292,9 @@ drive it for them — the approval happens in their browser.
 
 **What the sign-in doors tell you (and what they don't):**
 
-- Step 1 always answers the same "a code is on its way" sentence, whether or
-  not the email has a Dailybot account. It does not confirm the account: if no
+- Step 1 always answers the same "a code is on its way" sentence with an empty
+  organization list, whether or not the email has a Dailybot account; the
+  organizations come from step 3, once the code is proven. It does not confirm the account: if no
   code arrives, check the address and spam before trying again.
 - A **429** on either step is a wait, not a wrong code: `otp_cooldown` (one
   code per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes

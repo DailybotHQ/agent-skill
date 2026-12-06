@@ -185,8 +185,13 @@ Ask the human for their email address, then proceed:
 6. Verify: `dailybot status --auth`
 
 Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
-organization when the code is verified, and 3.29.3 or older cannot finish it.
-Humans can also sign in in a browser with `dailybot login --device`.
+organization when the code is verified, and every CLI before 3.29.6 cannot
+finish it. Humans can also sign in in a browser with `dailybot login --device`.
+
+A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
+per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
+email for 15 minutes, even if a new code is requested). Show the CLI's sentence
+and wait as-is; never retry in a loop or request a new code to get around it.
 
 ### API key alternative
 
@@ -846,7 +851,8 @@ curl -s -X POST -H "$AUTH" -H "Content-Type: application/json" \
 **How to obtain a Bearer token programmatically:**
 
 ```bash
-# Step 1 — request OTP (any organization list in the answer is informational)
+# Step 1 — request OTP (always the same sentence and an empty organization list;
+# the organizations come from step 2, once the code is proven)
 curl -s -X POST https://api.dailybot.com/v1/cli/auth/request-code/ \
   -H "Content-Type: application/json" \
   -d '{"email":"user@example.com"}'

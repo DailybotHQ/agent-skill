@@ -832,18 +832,10 @@ curl -s -X POST \
 
 ### Obtaining a Bearer token programmatically
 
-```bash
-# Step 1 — request OTP
-curl -s -X POST https://api.dailybot.com/v1/cli/request-code/ \
-  -H "Content-Type: application/json" \
-  -d '{"email":"user@example.com"}'
-
-# Step 2 — verify OTP (returns token)
-curl -s -X POST https://api.dailybot.com/v1/cli/verify-code/ \
-  -H "Content-Type: application/json" \
-  -d '{"email":"user@example.com","code":"123456"}'
-# → {"token":"<bearer-token>","organization":"Org Name"}
-```
+Use the OTP round trip in
+[`../shared/http-fallback.md`](../shared/http-fallback.md#obtaining-a-bearer-token-programmatically)
+(`/v1/cli/auth/request-code/` then `/v1/cli/auth/verify-code/`, with the
+multi-org second verify). It is kept in one place so the doors never drift.
 
 ---
 
