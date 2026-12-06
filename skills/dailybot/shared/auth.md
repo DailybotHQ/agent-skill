@@ -253,7 +253,8 @@ If already authenticated — skip to "3. Check agent profile."
 sign-in). On a free-plan organization it can answer that the check needs a paid
 plan (older CLIs word it as "Login session is invalid or expired"). Confirm with
 `dailybot me`: if it shows the developer, they are signed in — skip to
-"3. Check agent profile." Never start the OTP flow over a valid session.
+"3. Check agent profile." Never start the OTP flow over a valid session. If
+`dailybot me` fails too, the session really is gone: run the login below.
 
 If not authenticated, guide the developer through login **one step at a
 time**. Most developers already belong to a Dailybot organization through
@@ -269,7 +270,8 @@ If it is older than `3.29.6`, offer `dailybot upgrade` (with consent) **before**
 requesting a code: you only learn whether the account has several organizations
 after the code is verified, and a CLI before 3.29.6 cannot finish a multi-org
 sign-in. (A single-organization account still signs in on an older CLI, but
-you cannot know that in advance.)
+you cannot know that in advance: if the developer declines the upgrade,
+continue with the code anyway.)
 
 **Start with only this question:**
 

@@ -183,7 +183,9 @@ in; skip to Step 3.
 First run `dailybot --version`. If it is older than `3.29.6`, offer
 `dailybot upgrade` (with consent) **before** requesting a code: whether the
 account has several organizations is only known after the code is verified, and
-a CLI before 3.29.6 cannot finish a multi-org sign-in.
+a CLI before 3.29.6 cannot finish a multi-org sign-in. (A single-organization
+account still signs in on an older CLI: if the human declines the upgrade,
+continue with the code anyway.)
 
 Then ask the human for their email address and proceed:
 
@@ -192,7 +194,8 @@ Then ask the human for their email address and proceed:
 3. `dailybot login --email=<their-email> --code=<their-code>`
 4. If output lists multiple organizations, show the list and ask them to pick one
 5. `dailybot login --email=<their-email> --code=<their-code> --org=<selected-uuid>` (same code; do not request a new one)
-6. Verify: `dailybot status --auth`
+6. Verify: `dailybot status --auth` — a paid-plan answer here is a success:
+   confirm with `dailybot me` (see above); do not request another code
 
 Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
@@ -231,7 +234,7 @@ dailybot agent register --org-name "<org_name>" --agent-name "<agent_name>"
 
 This generates an API key and a **claim URL**. The human shares the claim URL with their team admin to connect Slack, Teams, Discord, or Google Chat.
 
-Verify: `dailybot status --auth`
+Verify: `dailybot status --auth` (a paid-plan answer is a success: confirm with `dailybot me`).
 
 ---
 
