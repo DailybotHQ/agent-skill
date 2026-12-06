@@ -99,7 +99,8 @@ A `429` on either door is a wait, not a wrong code. By door and code:
   429 `detail` and `retry_after` to the human; a code was already requested for
   this email (possibly outside this session) and is still valid — the wait only limits another request-code. Do
   **not** re-POST request-code; right away, ask the human for the code in the
-  inbox and POST verify-code once. Only if they confirm none arrived, honor
+  inbox and POST verify-code once. Tell them so: the code in their inbox still
+  works now; `retry_after` only limits requesting another one. Only if they confirm none arrived, honor
   `Retry-After` / `retry_after`, then one request-code, ask for the **new** inbox
   code, and one verify.
 - `verify-code` + `otp_cooldown`: honor `Retry-After` / `retry_after`, then one re-POST with the **same body** (the same
