@@ -207,8 +207,9 @@ finish it. If the CLI is still below 3.29.6 and the sign-in runs into the
 organization choice (the list appears, or step 3 or 5 fails over the
 organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent. Only after
 `dailybot --version` shows `>= 3.29.6`, resume where it failed with the
-**same** code: step 3 when no organization list was shown, step 5 when one was
-already picked. If the human
+**same** code: step 3 when no organization list was shown; when a list was
+shown but nothing was picked yet, show it (or re-run step 3 if it is gone), let
+the human pick, then step 5; step 5 when one was already picked. If the human
 declines again or the upgrade did not take, stop — do not loop the offer and
 never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
 plainly that a CLI upgrade is required to sign in and stop (no API key detour:
@@ -217,9 +218,12 @@ free-plan organizations cannot use one).
 A `429` on either step is a wait, not a wrong code. Show the CLI's sentence and
 wait as-is, then by code:
 
-- `otp_cooldown` (one code per email every 30 seconds): do **not** re-run step 1
-  — it would replace the code already sent. Go on to step 3 with the code in the
-  inbox; request a new one only if the human confirms none arrived.
+- `otp_cooldown` (one code per email every 30 seconds), by the step that got it:
+  - Step 1: do **not** re-run it — it would replace the code already sent. After
+    the wait, ask for the code in the inbox (step 2) and verify it once (step 3);
+    request a new code only if the human confirms none arrived.
+  - Step 3 or step 5: after the wait, one more attempt on that same step with the
+    same code (and the same `--org` on step 5).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if a
   new code is requested meanwhile): wait out the lock, then request **one** new
   code and verify it once.

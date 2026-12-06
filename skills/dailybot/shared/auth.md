@@ -273,7 +273,8 @@ sign-in. (A single-organization account still signs in on an older CLI, but
 you cannot know that in advance: if the developer declines the upgrade,
 continue with the code anyway.)
 
-**Start with only this question:**
+**Start with only this question** (on CLI `>= 3.29.0`; the line for older
+CLIs follows):
 
 > "To connect Dailybot, I need to log in with your account.
 >
@@ -313,7 +314,9 @@ step 3 or step 5 fails over the organization even without a list (3.29.4 and
 3.29.5 can fail that way) — stop and re-offer `dailybot upgrade` once, with
 consent. Only after `dailybot --version` shows `>= 3.29.6`, resume where it
 failed with the **same** code: re-run step 3 when no organization list was
-shown, or step 5 when the developer already picked one. If they decline again or the upgrade did not take, stop —
+shown; when a list was shown but nothing was picked yet, show that list (or
+re-run step 3 if it is no longer at hand), let the developer pick, then step 5;
+when they already picked one, step 5. If they decline again or the upgrade did not take, stop —
 do not loop the offer and never re-run step 1. Then, by the version you know:
 on `>= 3.29.0`, offer `dailybot login --device` (the browser finishes the
 organization choice); below `3.29.0`, say plainly that this account needs a CLI
@@ -332,10 +335,14 @@ drive it for them — the approval happens in their browser.
   code arrives, check the address and spam before trying again.
 - A **429** on either step is a wait, not a wrong code. Show the CLI's sentence
   and wait time to the developer as-is, then by code:
-  - `otp_cooldown` (one code per email every 30 seconds): do **not** re-run
-    step 1 — that would replace the code already sent. Go on to step 3 with the
-    code in the inbox; request a new one only if the developer confirms none
-    arrived.
+  - `otp_cooldown` (one code per email every 30 seconds), by the step that got
+    it:
+    - **Step 1:** do **not** re-run it — that would replace the code already
+      sent. After the wait, ask for the code in the inbox (step 2) and verify it
+      once (step 3); request a new code only if the developer confirms none
+      arrived.
+    - **Step 3 or step 5:** after the wait, one more attempt on that same step
+      with the same code (and the same `--org` on step 5).
   - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even
     if a new code is requested meanwhile): wait out the lock, then request
     **one** new code (step 1) and verify it once.
