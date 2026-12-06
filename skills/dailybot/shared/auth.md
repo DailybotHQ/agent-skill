@@ -279,12 +279,15 @@ continue with the code anyway.)
 >
 > **What email address do you use for Dailybot?**
 >
-> (If you'd rather do it yourself, run `dailybot login` in your terminal — or,
-> on CLI `>= 3.29.0`, `dailybot login --device` to approve the sign-in in your
-> browser, which also works over SSH — and let me know when you're done.)"
+> (If you'd rather do it yourself, run `dailybot login` in your terminal — or
+> `dailybot login --device` to approve the sign-in in your browser, which also
+> works over SSH — and let me know when you're done.)"
 
-Leave the `--device` clause out when the version you just checked is below
-`3.29.0`.
+**On a CLI below `3.29.0`**, which has no `--device`, use this closing line
+instead:
+
+> (If you'd rather do it yourself, run `dailybot login` in your terminal and
+> let me know when you're done.)"
 
 If they prefer to handle it themselves — wait for confirmation, verify with
 `dailybot status --auth` (a paid-plan answer: confirm with `dailybot me`, see
@@ -308,8 +311,9 @@ the CLI is still below 3.29.6 (the upgrade was declined earlier) and the
 sign-in runs into the organization choice — the list appears at step 4, or
 step 3 or step 5 fails over the organization even without a list (3.29.4 and
 3.29.5 can fail that way) — stop and re-offer `dailybot upgrade` once, with
-consent. Run step 5 with the **same** code only after `dailybot --version`
-shows `>= 3.29.6`. If they decline again or the upgrade did not take, stop —
+consent. Only after `dailybot --version` shows `>= 3.29.6`, resume where it
+failed with the **same** code: re-run step 3 when no organization list was
+shown, or step 5 when the developer already picked one. If they decline again or the upgrade did not take, stop —
 do not loop the offer and never re-run step 1. Then, by the version you know:
 on `>= 3.29.0`, offer `dailybot login --device` (the browser finishes the
 organization choice); below `3.29.0`, say plainly that this account needs a CLI
@@ -329,8 +333,9 @@ drive it for them — the approval happens in their browser.
 - A **429** on either step is a wait, not a wrong code: `otp_cooldown` (one
   code per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes
   lock the email for 15 minutes, even if a new code is requested). Show the
-  CLI's sentence and wait time to the developer as-is; never retry in a loop
-  and never request a new code to get around it.
+  CLI's sentence and wait time to the developer as-is; after the wait, one more attempt on the same step with
+  the same code; request a new code only if none was ever delivered. Never retry
+  in a loop, and never request a new code to get around a 429.
 - A password change or reset ends every CLI login and browser sign-in for that
   person (API keys keep working). The next command answers that the sign-in
   ended: run the login again, don't retry.
