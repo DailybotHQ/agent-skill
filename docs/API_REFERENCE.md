@@ -203,12 +203,14 @@ also works over SSH):
 
 Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
-finish it. If the organization list appears and the CLI is still below 3.29.6,
-stop and re-offer `dailybot upgrade` once, with consent; run step 5 with the
+finish it. If the CLI is still below 3.29.6 and the sign-in runs into the
+organization choice (the list appears, or step 3 or 5 fails over the
+organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent; run step 5 with the
 **same** code only after `dailybot --version` shows `>= 3.29.6`. If the human
 declines again or the upgrade did not take, stop — do not loop the offer and
-never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`, or,
-below that, say an upgrade is required and offer the API key alternative.
+never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
+plainly that a CLI upgrade is required to sign in and stop (no API key detour:
+free-plan organizations cannot use one).
 
 A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
 per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the

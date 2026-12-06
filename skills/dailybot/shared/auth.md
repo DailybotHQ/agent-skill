@@ -304,15 +304,17 @@ If they provide their email, proceed one step at a time:
 **Multi-org sign-in needs `dailybot-cli >= 3.29.6`.** Dailybot chooses the
 organization when the code is verified, so step 5 cannot finish on any CLI
 before 3.29.6 — which is why the version check above comes before step 1. If
-the organization list appears at step 4 and the CLI is still below 3.29.6 (the
-upgrade was declined earlier), stop and re-offer `dailybot upgrade` once, with
+the CLI is still below 3.29.6 (the upgrade was declined earlier) and the
+sign-in runs into the organization choice — the list appears at step 4, or
+step 3 or step 5 fails over the organization even without a list (3.29.4 and
+3.29.5 can fail that way) — stop and re-offer `dailybot upgrade` once, with
 consent. Run step 5 with the **same** code only after `dailybot --version`
 shows `>= 3.29.6`. If they decline again or the upgrade did not take, stop —
 do not loop the offer and never re-run step 1. Then, by the version you know:
 on `>= 3.29.0`, offer `dailybot login --device` (the browser finishes the
-organization choice); below `3.29.0`, say that this account needs an upgrade to
-sign in, offer the API key alternative below, and stop without suggesting a
-command the CLI does not have.
+organization choice); below `3.29.0`, say plainly that this account needs a CLI
+upgrade to sign in and stop — do not suggest a command the CLI does not have,
+and do not send them to an API key (free-plan organizations cannot use one).
 
 `dailybot login --device` prints a link and a short code to approve in any
 browser where the developer uses Dailybot (it works over SSH). Do not try to
@@ -356,7 +358,8 @@ offer standalone registration:
    Or with email: `dailybot agent register --org-name "<org_name>" --agent-name "<agent_tool>" --email <their-email>`
 3. The command creates an org, generates an API key, and saves an agent profile automatically
 4. Output includes a **claim URL** — tell the developer: *"Share this with your team admin to connect Dailybot to Slack, Teams, Discord, or Google Chat. It expires in 30 days."*
-5. Verify: `dailybot status --auth`
+5. Verify: `dailybot status --auth` (a paid-plan answer is a success: confirm with
+   `dailybot me`, see section 2)
 
 **Never proactively suggest `dailybot agent register`.** Only offer it if the
 developer clearly states they have no existing account.
@@ -502,7 +505,8 @@ dailybot status --auth 2>&1
 
 The output shows both the API key status and the Bearer session status. If
 neither is present, guide the developer through `dailybot login` (Section 2) or
-ask them to set `DAILYBOT_API_KEY`.
+ask them to set `DAILYBOT_API_KEY`. A paid-plan answer is not a missing session:
+confirm with `dailybot me` (Section 2).
 
 ### Config directory override
 
