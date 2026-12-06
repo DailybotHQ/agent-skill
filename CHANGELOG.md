@@ -4,6 +4,13 @@ All notable changes to the Dailybot agent skill pack are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.25.2] — 2026-12-06
+
+### Changes
+
+- chore(skill): dogfood the verified DeepWorkPlan 8.1.0 pack (herdr-peers 2.4.0, agentkit 1.6.0, reviewer 3.4.1, dailybot 3.25.1) (#102)
+
+
 ## [3.25.1] — 2026-12-03
 
 ### Changes
