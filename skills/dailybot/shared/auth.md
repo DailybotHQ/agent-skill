@@ -302,11 +302,15 @@ If they provide their email, proceed one step at a time:
 organization when the code is verified, so step 5 cannot finish on any CLI
 before 3.29.6 — which is why the version check above comes before step 1. If
 the organization list appears at step 4 and the CLI is still below 3.29.6 (the
-upgrade was declined earlier), stop: re-offer `dailybot upgrade` with consent,
-then run step 5 with the **same** code. Never re-run step 1 to recover.
+upgrade was declined earlier), stop and re-offer `dailybot upgrade` once, with
+consent. Run step 5 with the **same** code only after `dailybot --version`
+shows `>= 3.29.6`. If they decline again or the upgrade did not take, stop —
+do not loop the offer and never re-run step 1. Offer `dailybot login --device`
+instead (CLI `>= 3.29.0`), which signs in through the browser.
 
-If the developer chose `dailybot login --device`, do not try to drive it for
-them — the approval happens in their browser.
+`dailybot login --device` prints a link and a short code to approve in any
+browser where the developer uses Dailybot (it works over SSH). Do not try to
+drive it for them — the approval happens in their browser.
 
 **What the sign-in doors tell you (and what they don't):**
 

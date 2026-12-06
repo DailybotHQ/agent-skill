@@ -188,7 +188,9 @@ a CLI before 3.29.6 cannot finish a multi-org sign-in. (A single-organization
 account still signs in on an older CLI: if the human declines the upgrade,
 continue with the code anyway.)
 
-Then ask the human for their email address and proceed:
+Then ask the human for their email address and proceed (or let them run
+`dailybot login --device` themselves: a link and a short code to approve in any
+browser where they use Dailybot, which also works over SSH):
 
 1. `dailybot login --email=<their-email>`
 2. Ask: "Check your email for a verification code from Dailybot. What's the code?"
@@ -201,8 +203,10 @@ Then ask the human for their email address and proceed:
 Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
 finish it. If the organization list appears and the CLI is still below 3.29.6,
-stop: re-offer `dailybot upgrade` with consent, then run step 5 with the
-**same** code; never re-run step 1. Humans can also sign in in a browser with
+stop and re-offer `dailybot upgrade` once, with consent; run step 5 with the
+**same** code only after `dailybot --version` shows `>= 3.29.6`. If the human
+declines again or the upgrade did not take, stop — do not loop the offer and
+never re-run step 1 — and offer `dailybot login --device` (CLI `>= 3.29.0`). Humans can also sign in in a browser with
 `dailybot login --device`.
 
 A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
