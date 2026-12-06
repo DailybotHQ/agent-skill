@@ -290,6 +290,20 @@ unaffected.
 approve in any browser where they use Dailybot (works over SSH). Do not try to
 drive it for them — the approval happens in their browser.
 
+**What the sign-in doors tell you (and what they don't):**
+
+- Step 1 always answers the same "a code is on its way" sentence, whether or
+  not the email has a Dailybot account. It does not confirm the account: if no
+  code arrives, check the address and spam before trying again.
+- A **429** on either step is a wait, not a wrong code: `otp_cooldown` (one
+  code per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes
+  lock the email for 15 minutes, even if a new code is requested). Show the
+  CLI's sentence and wait time to the developer as-is; never retry in a loop
+  and never request a new code to get around it.
+- A password change or reset ends every CLI login and browser sign-in for that
+  person (API keys keep working). The next command answers that the sign-in
+  ended: run the login again, don't retry.
+
 **A paid-plan message is not a failed login.** On a free-plan organization,
 `dailybot status --auth` can answer that the check needs a paid plan (older
 CLIs word it as "Login session is invalid or expired"). Confirm with
