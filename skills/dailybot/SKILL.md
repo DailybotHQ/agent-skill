@@ -32,9 +32,11 @@ no network fetch is required** to know what to do. Run first-run setup in order:
    installer and installs **only after the developer confirms**. Confirm with
    `dailybot --version` (minimum `>= 3.9.0` — the skill-pack baseline for
    every sub-skill; **`dailybot-tasks` (Plan) needs `>= 3.25.0`**, and the
-   recommended install is the latest CLI — currently **`3.25.1`**).
-2. **Authenticate.** `dailybot login` (email OTP) **or** set `DAILYBOT_API_KEY` —
-   see [`shared/auth.md`](shared/auth.md). Credentials are stored owner-only
+   recommended install is the latest CLI — `dailybot upgrade`, see
+   [PyPI](https://pypi.org/project/dailybot-cli/)).
+2. **Authenticate.** `dailybot login` (email OTP, or `--device` for browser
+   sign-in) **or** set `DAILYBOT_API_KEY` — see [`shared/auth.md`](shared/auth.md).
+   Multi-org sign-in (`--email --code --org`) needs `>= 3.29.6`. Credentials are stored owner-only
    (`0600`) and masked in all output.
 3. **Turn on autonomous reporting (opt-in).** So reporting fires without invoking
    the skill each session, offer the auto-activation trigger and the `dailybot hook`
@@ -113,6 +115,9 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > **Kudos `--send-as-user` (give kudos in another member's name, org admins only)
 > needs `>= 3.30.0`.** Every other kudos command is in the baseline.
 > **`dailybot-messenger` (`agent connect` / `ask` / `replies`) needs `>= 3.31.0`.**
+> **Multi-org sign-in (`dailybot login --email --code --org`) needs `>= 3.29.6`**:
+> Dailybot chooses the organization when the code is verified, and every CLI
+> before 3.29.6 cannot finish it. Single-organization sign-in is in the baseline.
 > **Recommended install / upgrade target: latest release** —
 > `dailybot upgrade` (or `pip install --upgrade dailybot-cli`) always satisfies
 > both floors and picks up the guest/role refusal wording agents should surface.
@@ -128,7 +133,8 @@ reporting, ships **inside this skill** — follow **[Start here (first run)](#st
 > workflows), interactive chat buttons (approvals, workflow triggers, modals,
 > callbacks), `workflow trigger`, the shared list query flags, machine-readable
 > error codes, **and Plan (Beta)** — is available at `3.25.1`; kudos
-> `--send-as-user` needs `3.30.0`; the messenger needs `3.31.0`.
+> `--send-as-user` needs `3.30.0`; the messenger needs `3.31.0`; multi-org
+> sign-in needs `3.29.6`.
 
 ### Why this minimum
 
