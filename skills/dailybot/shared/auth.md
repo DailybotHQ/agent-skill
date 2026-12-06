@@ -284,11 +284,15 @@ CLIs follows):
 > `dailybot login --device` to approve the sign-in in your browser, which also
 > works over SSH — and let me know when you're done.)"
 
-**On a CLI below `3.29.0`**, which has no `--device`, use this closing line
+**On a CLI below `3.29.0`**, which has no `--device`, start with this question
 instead:
 
+> "To connect Dailybot, I need to log in with your account.
+>
+> **What email address do you use for Dailybot?**
+>
 > (If you'd rather do it yourself, run `dailybot login` in your terminal and
-> let me know when you're done.)
+> let me know when you're done.)"
 
 If they prefer to handle it themselves — wait for confirmation, verify with
 `dailybot status --auth` (a paid-plan answer: confirm with `dailybot me`, see
@@ -337,10 +341,11 @@ drive it for them — the approval happens in their browser.
   and wait time to the developer as-is, then by code:
   - `otp_cooldown` (one code per email every 30 seconds), by the step that got
     it:
-    - **Step 1:** do **not** re-run it — that would replace the code already
-      sent. After the wait, ask for the code in the inbox (step 2) and verify it
-      once (step 3); request a new code only if the developer confirms none
-      arrived.
+    - **Step 1:** the code already sent is still valid — the wait only limits
+      requesting another one. Do **not** re-run step 1; right away, ask for the
+      code in the inbox (step 2) and verify it once (step 3). Only if the
+      developer confirms none arrived, wait out the time shown, then run step 1
+      once.
     - **Step 3 or step 5:** after the wait, one more attempt on that same step
       with the same code (and the same `--org` on step 5).
   - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even

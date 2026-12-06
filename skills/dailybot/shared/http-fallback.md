@@ -93,14 +93,14 @@ curl -s -X POST https://api.dailybot.com/v1/cli/auth/verify-code/ \
   -d '{"email":"user@example.com","code":"123456","organization_uuid":"<org-uuid>"}'
 ```
 
-A `429` on either door is a wait, not a wrong code. Honor `Retry-After` /
-`retry_after`, then by door and code:
+A `429` on either door is a wait, not a wrong code. By door and code:
 
-- `request-code` + `otp_cooldown` (one code per email every 30 seconds): do
-  **not** re-POST request-code — it would replace the code already sent. Go to
-  verify-code with that code; request a new one only if the human confirms none
-  arrived.
-- `verify-code` + `otp_cooldown`: one re-POST with the **same body** (the same
+- `request-code` + `otp_cooldown` (one code per email every 30 seconds): the code
+  already sent is still valid — the wait only limits another request-code. Do
+  **not** re-POST request-code; right away, ask the human for the code in the
+  inbox and POST verify-code once. Only if they confirm none arrived, honor
+  `Retry-After` / `retry_after`, then one request-code.
+- `verify-code` + `otp_cooldown`: honor `Retry-After` / `retry_after`, then one re-POST with the **same body** (the same
   code, and the same `organization_uuid` when the previous verify had one).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if
   a new code is requested meanwhile): wait out the lock, then one fresh
