@@ -189,9 +189,9 @@ account still signs in on an older CLI: if the human declines the upgrade,
 continue with the code anyway.)
 
 Then ask the human for their email address and proceed (or let them run
-`dailybot login` themselves — or, on CLI `>= 3.29.0`, `dailybot login --device`:
-a link and a short code to approve in any browser where they use Dailybot, which
-also works over SSH):
+`dailybot login` themselves — or, on CLI `>= 3.29.0` only, `dailybot login
+--device`: a link and a short code to approve in any browser where they use
+Dailybot, which also works over SSH; never offer `--device` below `3.29.0`):
 
 1. `dailybot login --email=<their-email>`
 2. Ask: "Check your email for a verification code from Dailybot. What's the code?"
@@ -205,8 +205,10 @@ Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
 finish it. If the CLI is still below 3.29.6 and the sign-in runs into the
 organization choice (the list appears, or step 3 or 5 fails over the
-organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent; run step 5 with the
-**same** code only after `dailybot --version` shows `>= 3.29.6`. If the human
+organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent. Only after
+`dailybot --version` shows `>= 3.29.6`, resume where it failed with the
+**same** code: step 3 when no organization list was shown, step 5 when one was
+already picked. If the human
 declines again or the upgrade did not take, stop — do not loop the offer and
 never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
 plainly that a CLI upgrade is required to sign in and stop (no API key detour:
@@ -215,7 +217,9 @@ free-plan organizations cannot use one).
 A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
 per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
 email for 15 minutes, even if a new code is requested). Show the CLI's sentence
-and wait as-is; never retry in a loop or request a new code to get around it.
+and wait as-is; after the wait, one more attempt on the same step with the same
+code; request a new code only if none was ever delivered. Never retry in a loop,
+and never request a new code to get around a 429.
 
 A password change or reset ends every CLI login and browser sign-in for that
 person (API keys keep working): the next command answers that the sign-in ended,
