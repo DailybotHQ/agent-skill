@@ -10,7 +10,7 @@
     },
     "dailybot": {
       "enabled": true,
-      "version": "v3.25.1"
+      "version": "v3.25.2"
     },
     "design-system": {
       "enabled": true,
