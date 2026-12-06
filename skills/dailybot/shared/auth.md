@@ -248,6 +248,11 @@ dailybot status --auth 2>&1
 
 If already authenticated — skip to "3. Check agent profile."
 
+**A paid-plan message is not a failed login.** On a free-plan organization,
+`dailybot status --auth` can answer that the check needs a paid plan (older
+CLIs word it as "Login session is invalid or expired"). Confirm with
+`dailybot me`: if it shows the developer, they are signed in — continue.
+
 If not authenticated, guide the developer through login **one step at a
 time**. Most developers already belong to a Dailybot organization through
 their team — always start with login, not registration.
@@ -257,14 +262,22 @@ env var → stored key (`dailybot config key=...`) → login session.
 
 ### OTP login flow
 
+**Before asking for anything, check the CLI version.** Run `dailybot --version`.
+If it is older than `3.29.6`, offer `dailybot upgrade` (with consent) **before**
+requesting a code: you only learn whether the account has several organizations
+after the code is verified, and a CLI before 3.29.6 cannot finish a multi-org
+sign-in. (A single-organization account still signs in on an older CLI, but
+you cannot know that in advance.)
+
 **Start with only this question:**
 
 > "To connect Dailybot, I need to log in with your account.
 >
 > **What email address do you use for Dailybot?**
 >
-> (If you'd rather do it yourself, run `dailybot login` in your terminal and
-> let me know when you're done.)"
+> (If you'd rather do it yourself, run `dailybot login` in your terminal — or
+> `dailybot login --device` to approve the sign-in in your browser, which also
+> works over SSH — and let me know when you're done.)"
 
 If they prefer to handle it themselves — wait for confirmation, verify with
 `dailybot status --auth`, continue.
@@ -281,9 +294,7 @@ If they provide their email, proceed one step at a time:
 
 **Multi-org sign-in needs `dailybot-cli >= 3.29.6`.** Dailybot chooses the
 organization when the code is verified, so step 5 cannot finish on any CLI
-before 3.29.6. Check `dailybot --version` before step 1; if it is older, offer
-`dailybot upgrade` (with consent) first. Single-organization accounts are
-unaffected.
+before 3.29.6 — which is why the version check above comes before step 1.
 
 **Browser sign-in (alternative).** If the developer prefers, they can run
 `dailybot login --device` themselves: it prints a link and a short code to
@@ -304,11 +315,6 @@ drive it for them — the approval happens in their browser.
 - A password change or reset ends every CLI login and browser sign-in for that
   person (API keys keep working). The next command answers that the sign-in
   ended: run the login again, don't retry.
-
-**A paid-plan message is not a failed login.** On a free-plan organization,
-`dailybot status --auth` can answer that the check needs a paid plan (older
-CLIs word it as "Login session is invalid or expired"). Confirm with
-`dailybot me`: if it shows the developer, they are signed in — continue.
 
 ### API key alternative
 
