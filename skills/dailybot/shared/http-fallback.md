@@ -183,8 +183,7 @@ Same HTTP status codes as agent endpoints, plus:
 | `402` | `5` | Quota exhausted (form response limit) |
 | `403` | `4` | Permission denied, self-kudos, or daily kudos limit |
 | `406` | `4` | Daily kudos limit reached |
-| `429` | `6` | Rate limited — 60 req/min |
-| `429` on the OTP doors | `6` | A sign-in wait, not the general limit: `otp_cooldown` or `otp_attempts_exceeded` — see [Obtaining a Bearer token programmatically](#obtaining-a-bearer-token-programmatically) |
+| `429` | `6` | Rate limited — 60 req/min (OTP doors have their own waits: see [Obtaining a Bearer token programmatically](#obtaining-a-bearer-token-programmatically)) |
 
 ---
 

@@ -265,7 +265,7 @@ env var → stored key (`dailybot config key=...`) → login session.
 
 ### OTP login flow
 
-**Before asking for anything, check the CLI version.** Run `dailybot --version`.
+**Before requesting an email or a code, check the CLI version.** Run `dailybot --version`.
 If it is older than `3.29.6`, offer `dailybot upgrade` (with consent) **before**
 requesting a code: you only learn whether the account has several organizations
 after the code is verified, and a CLI before 3.29.6 cannot finish a multi-org
@@ -300,12 +300,13 @@ If they provide their email, proceed one step at a time:
 
 **Multi-org sign-in needs `dailybot-cli >= 3.29.6`.** Dailybot chooses the
 organization when the code is verified, so step 5 cannot finish on any CLI
-before 3.29.6 — which is why the version check above comes before step 1.
+before 3.29.6 — which is why the version check above comes before step 1. If
+the organization list appears at step 4 and the CLI is still below 3.29.6 (the
+upgrade was declined earlier), stop: re-offer `dailybot upgrade` with consent,
+then run step 5 with the **same** code. Never re-run step 1 to recover.
 
-**Browser sign-in (alternative).** If the developer prefers, they can run
-`dailybot login --device` themselves: it prints a link and a short code to
-approve in any browser where they use Dailybot (works over SSH). Do not try to
-drive it for them — the approval happens in their browser.
+If the developer chose `dailybot login --device`, do not try to drive it for
+them — the approval happens in their browser.
 
 **What the sign-in doors tell you (and what they don't):**
 

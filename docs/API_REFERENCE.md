@@ -176,7 +176,8 @@ If already authenticated, skip to Step 3.
 A paid-plan answer from `dailybot status --auth` on a free-plan organization is
 not a failed login (older CLIs word it as "Login session is invalid or
 expired"): confirm with `dailybot me` — if it shows the human, they are signed
-in; skip to Step 3.
+in; skip to Step 3. If `dailybot me` fails too, the session really is gone:
+run the login below.
 
 ### OTP login (recommended)
 
@@ -199,7 +200,10 @@ Then ask the human for their email address and proceed:
 
 Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
-finish it. Humans can also sign in in a browser with `dailybot login --device`.
+finish it. If the organization list appears and the CLI is still below 3.29.6,
+stop: re-offer `dailybot upgrade` with consent, then run step 5 with the
+**same** code; never re-run step 1. Humans can also sign in in a browser with
+`dailybot login --device`.
 
 A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
 per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
