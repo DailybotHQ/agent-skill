@@ -33,8 +33,9 @@ no network fetch is required** to know what to do. Run first-run setup in order:
    `dailybot --version` (minimum `>= 3.9.0` — the skill-pack baseline for
    every sub-skill; **`dailybot-tasks` (Plan) needs `>= 3.25.0`**, and the
    recommended install is the latest CLI — currently **`3.25.1`**).
-2. **Authenticate.** `dailybot login` (email OTP) **or** set `DAILYBOT_API_KEY` —
-   see [`shared/auth.md`](shared/auth.md). Credentials are stored owner-only
+2. **Authenticate.** `dailybot login` (email OTP, or `--device` for browser
+   sign-in) **or** set `DAILYBOT_API_KEY` — see [`shared/auth.md`](shared/auth.md).
+   Non-interactive multi-org sign-in (`--email --code --org`) needs `>= 3.29.6`. Credentials are stored owner-only
    (`0600`) and masked in all output.
 3. **Turn on autonomous reporting (opt-in).** So reporting fires without invoking
    the skill each session, offer the auto-activation trigger and the `dailybot hook`
