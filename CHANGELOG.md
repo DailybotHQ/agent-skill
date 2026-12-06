@@ -4,6 +4,15 @@ All notable changes to the Dailybot agent skill pack are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.25.3] — 2026-12-06
+
+### Changes
+
+- fix(auth): align the sign-in guidance with the hardened email-code release (#105)
+- chore(skill): dogfood the verified DeepWorkPlan 8.1.4 pack and AI Diff Reviewer 3.4.2 (#104)
+- chore(skill): dogfood the verified DeepWorkPlan 8.1.2 pack and the Dailybot 3.25.2 snapshot (#103)
+
+
 ## [3.25.2] — 2026-12-06
 
 ### Changes
