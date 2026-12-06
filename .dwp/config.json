@@ -2,7 +2,7 @@
   "addons": {
     "agentkit": {
       "enabled": true,
-      "version": "v1.5.1"
+      "version": "v1.6.0"
     },
     "ai-diff-reviewer": {
       "enabled": true,
@@ -10,7 +10,7 @@
     },
     "dailybot": {
       "enabled": true,
-      "version": "v3.23.20"
+      "version": "v3.25.1"
     },
     "design-system": {
       "enabled": true,
@@ -22,7 +22,7 @@
     },
     "herdr": {
       "enabled": true,
-      "version": "v2.2.1"
+      "version": "v2.4.0"
     },
     "vim": {
       "enabled": false,
