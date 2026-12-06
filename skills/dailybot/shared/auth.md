@@ -280,7 +280,10 @@ you cannot know that in advance.)
 > works over SSH — and let me know when you're done.)"
 
 If they prefer to handle it themselves — wait for confirmation, verify with
-`dailybot status --auth`, continue.
+`dailybot status --auth`, continue. If that answers a paid-plan message (or, on
+older CLIs, "Login session is invalid or expired") right after they signed in,
+confirm with `dailybot me` before treating it as failed — never start the OTP
+flow over a valid session.
 
 If they provide their email, proceed one step at a time:
 
