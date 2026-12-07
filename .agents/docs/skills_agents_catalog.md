@@ -11,7 +11,7 @@ End users install only `skills/dailybot/` — see the public [README.md](../../R
 
 ## Deep Work Plan skill pack (vendored from [`DailybotHQ/deepworkplan-skill`](https://github.com/DailybotHQ/deepworkplan-skill))
 
-Vendored at **v8.1.4** under [`.agents/skills/deepworkplan/`](../skills/deepworkplan/).
+Vendored at **v8.1.5** under [`.agents/skills/deepworkplan/`](../skills/deepworkplan/).
 
 | Slug | Procedure | Use when |
 |------|-----------|----------|
@@ -30,7 +30,7 @@ Vendored at **v8.1.4** under [`.agents/skills/deepworkplan/`](../skills/deepwork
 
 ## AI Diff Reviewer (vendored from [`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer))
 
-Vendored at **v3.4.2** (the CI Action is pinned to the same tag). Flow B: local + CI gated on the **`Ready`** label.
+Vendored at **v3.4.4** (the CI Action is pinned to the same tag). Flow B: local + CI gated on the **`Ready`** label.
 Extension: [`.review/extension.md`](../../.review/extension.md). Workflow: [`.github/workflows/pr-review.yml`](../../.github/workflows/pr-review.yml). Provider: `grok`. Secret: `XAI_API_KEY`.
 
 | Slug | Procedure | Use when |
@@ -51,4 +51,4 @@ Extension: [`.review/extension.md`](../../.review/extension.md). Workflow: [`.gi
 | `test-engineer` | [`agents/test-engineer.md`](../agents/test-engineer.md) | bats / shellcheck / frontmatter tests |
 | `release-manager` | [`agents/release-manager.md`](../agents/release-manager.md) | Release / version coordination |
 
-Dailybot contributor snapshot: v3.25.2, vendored 2026-12-06; source and ref are in `skills-lock.json`.
+Dailybot contributor snapshot: v3.25.6, vendored 2026-12-07; source and ref are in `skills-lock.json`.
