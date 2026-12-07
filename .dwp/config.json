@@ -2,15 +2,15 @@
   "addons": {
     "agentkit": {
       "enabled": true,
-      "version": "v1.6.1"
+      "version": "v1.6.2"
     },
     "ai-diff-reviewer": {
       "enabled": true,
-      "version": "v3.4.2"
+      "version": "v3.4.4"
     },
     "dailybot": {
       "enabled": true,
-      "version": "v3.25.2"
+      "version": "v3.25.6"
     },
     "design-system": {
       "enabled": true,

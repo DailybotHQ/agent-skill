@@ -366,7 +366,7 @@ that's both validation and documentation.
 For non-trivial contributor work (multi-sub-skill changes, install-surface
 edits, anything spanning `skills/dailybot/` + tests + docs), drive the work
 through a Deep Work Plan. This repo vendors the [DWP skill pack](.agents/skills/deepworkplan/)
-at **v8.1.4** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/commands/).
+at **v8.1.5** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/commands/).
 
 | Step | Command | What it does |
 |------|---------|--------------|
@@ -377,7 +377,7 @@ at **v8.1.4** plus thin `dwp-*` aliases under [`.agents/commands/`](.agents/comm
 Catalog: [`.agents/docs/skills_agents_catalog.md`](.agents/docs/skills_agents_catalog.md).
 Symlinks: `.claude → .agents`, `.cursor → .agents`.
 
-DWP standard: 8.0.0 (legacy onboarding date not recorded; upgraded 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-25, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19 and 2026-12-06; skill 8.1.4, vendored 2026-12-06 from tag commit `7543afb`, all 194 files byte-identical to the release `SHA256SUMS`, digest `566f69c5…`). Pack 8.1 adds host loops — Claude Code `/loop`, Codex `/goal` and the headless `shared/loop.sh` driver, all stopping on the plan tool's next-action step ([`guide/loops.md`](.agents/skills/deepworkplan/guide/loops.md)). New plans use the v8 contract (`plan-contract/v8`, loop engineering) by default; existing v7/v6/v5 plans retain their recorded generation and migrate only on an explicit request.
+DWP standard: 8.0.0 (legacy onboarding date not recorded; upgraded 2026-10-11, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-25, 2026-11-15, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-12-06 and 2026-12-07; skill 8.1.5, vendored 2026-12-07 from tag commit `ebda4d8`, all 194 files byte-identical to the release `SHA256SUMS`, digest `f7c4795d…`). Pack 8.1 adds host loops — Claude Code `/loop`, Codex `/goal` and the headless `shared/loop.sh` driver, all stopping on the plan tool's next-action step ([`guide/loops.md`](.agents/skills/deepworkplan/guide/loops.md)). New plans use the v8 contract (`plan-contract/v8`, loop engineering) by default; existing v7/v6/v5 plans retain their recorded generation and migrate only on an explicit request.
 
 **Flow routing.** Explicit planning requests use create; execute/resume requests
 use those flows. Status and verify stay read-only. Ordinary edits do not silently
@@ -434,7 +434,7 @@ tooling only — nothing of it ships under `skills/dailybot/`. See
 
 ### AI Diff Reviewer (Flow B — dual-surface)
 
-[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.2` for both the vendored skill and the Action.
+[`DailybotHQ/ai-diff-reviewer`](https://github.com/DailybotHQ/ai-diff-reviewer) **v3**, pinned to `v3.4.4` for both the vendored skill and the Action.
 
 | Surface | What | How |
 |---------|------|-----|
