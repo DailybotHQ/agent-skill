@@ -189,9 +189,9 @@ account still signs in on an older CLI: if the human declines the upgrade,
 continue with the code anyway.)
 
 Then ask the human for their email address and proceed (or let them run
-`dailybot login` themselves — or, on CLI `>= 3.29.0`, `dailybot login --device`:
-a link and a short code to approve in any browser where they use Dailybot, which
-also works over SSH):
+`dailybot login` themselves — or, on CLI `>= 3.29.0` only, `dailybot login
+--device`: a link and a short code to approve in any browser where they use
+Dailybot, which also works over SSH; never offer `--device` below `3.29.0`):
 
 1. `dailybot login --email=<their-email>`
 2. Ask: "Check your email for a verification code from Dailybot. What's the code?"
@@ -205,17 +205,45 @@ Multi-org sign-in (step 5) needs `dailybot-cli >= 3.29.6`: Dailybot chooses the
 organization when the code is verified, and every CLI before 3.29.6 cannot
 finish it. If the CLI is still below 3.29.6 and the sign-in runs into the
 organization choice (the list appears, or step 3 or 5 fails over the
-organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent; run step 5 with the
-**same** code only after `dailybot --version` shows `>= 3.29.6`. If the human
-declines again or the upgrade did not take, stop — do not loop the offer and
-never re-run step 1 — then offer `dailybot login --device` on CLI `>= 3.29.0`; below that, say
-plainly that a CLI upgrade is required to sign in and stop (no API key detour:
-free-plan organizations cannot use one).
+organization even without a list, as 3.29.4 and 3.29.5 can), stop and re-offer `dailybot upgrade` once, with consent. Only after
+`dailybot --version` shows `>= 3.29.6`, resume where it failed with the
+**same** code:
 
-A `429` on either step is a wait, not a wrong code: `otp_cooldown` (one code
-per email every 30 seconds) or `otp_attempts_exceeded` (5 wrong codes lock the
-email for 15 minutes, even if a new code is requested). Show the CLI's sentence
-and wait as-is; never retry in a loop or request a new code to get around it.
+- No organization list was shown: re-run step 3; when it now shows the list,
+  continue with steps 4 and 5 (same code).
+- A list was shown, nothing picked yet: show it again (or re-run step 3 if it is
+  gone), let the human pick, then run step 5.
+- An organization was already picked: run step 5.
+
+If the human
+declines again or the upgrade did not take, stop the code flow: do not loop the
+offer and never re-run step 1. Then, by the version you know: on CLI
+`>= 3.29.0`, offer `dailybot login --device`; below that, say plainly that a CLI
+upgrade is required to sign in and stop (no API key detour: free-plan
+organizations cannot use one).
+
+A `429` on either step is a wait, not a wrong code. Show the CLI's sentence and
+the time it names as-is (what to wait for depends on the code), then:
+
+- `otp_cooldown` (one code per email every 30 seconds), by the step that got it:
+  - Step 1: the code already sent is still valid — the wait only limits
+    requesting another one. Do **not** re-run step 1; right away, tell the human
+    that the code in their inbox still works now (the wait only applies if they
+    need a new one), ask for it (step 2) and verify it once (step 3). Only if the
+    human confirms
+    none arrived, wait out the time shown, then run step 1 once, ask for the new
+    code (step 2), and verify it once (step 3).
+  - Step 3 or step 5: after the wait, one more attempt on that same step with the
+    same code (and the same `--org` on step 5).
+- `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if a
+  new code is requested meanwhile): wait out the lock, then request **one** new
+  code (step 1), ask for that new code in the inbox (step 2), and verify it once
+  (step 3).
+- Never retry in a loop, and never request a new code during a wait to get
+  around it.
+- After any of these, continue the numbered flow from the step you reached: a
+  verified code on a multi-org account shows the organization list, so steps 4
+  and 5 still follow with that same code.
 
 A password change or reset ends every CLI login and browser sign-in for that
 person (API keys keep working): the next command answers that the sign-in ended,
@@ -898,6 +926,28 @@ curl -s -X POST https://api.dailybot.com/v1/cli/auth/verify-code/ \
   -H "Content-Type: application/json" \
   -d '{"email":"user@example.com","code":"123456","organization_uuid":"<org-uuid>"}'
 ```
+
+A `429` on either door is a wait, not a wrong code. By door and code:
+
+- `request-code` + `otp_cooldown` (one code per email every 30 seconds): show the
+  429 `detail` and `retry_after` to the human; a code was already requested for
+  this email (possibly outside this session) and is still valid — the wait only limits another request-code. Do
+  **not** re-POST request-code; right away, ask the human for the code in the
+  inbox and POST verify-code once. Tell them so: the code in their inbox still
+  works now; `retry_after` only limits requesting another one. Only if they confirm none arrived, honor
+  `Retry-After` / `retry_after`, then one request-code, ask for the **new** inbox
+  code, and one verify.
+- `verify-code` + `otp_cooldown`: show the 429 `detail` and `retry_after` to the
+  human, honor the wait, then one re-POST with the **same body** (the same
+  code, and the same `organization_uuid` when the previous verify had one).
+- `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if
+  a new code is requested meanwhile): wait out the lock, then one fresh
+  request-code, ask the human for the **new** inbox code, and one verify.
+- Never re-POST in a loop, and never request a new code during a wait to get
+  around it.
+- After any of these, continue the round trip above: a multi-org account answers
+  the first verify with `requires_organization_selection`, so the second verify
+  (same code, `organization_uuid`) still follows.
 
 The token is a Bearer credential (`Authorization: Bearer <token>`). The
 Dailybot web app's cookie session and the refresh cookie used by chat-platform
