@@ -4,6 +4,13 @@ All notable changes to the Dailybot agent skill pack are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.25.6] — 2026-12-07
+
+### Changes
+
+- fix(auth): show the OTP lock's 429 before the 15-minute wait on the HTTP doors (#108)
+
+
 ## [3.25.5] — 2026-12-07
 
 ### Changes
