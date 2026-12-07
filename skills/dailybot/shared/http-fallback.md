@@ -107,8 +107,10 @@ A `429` on either door is a wait, not a wrong code. By door and code:
   human, honor the wait, then one re-POST with the **same body** (the same
   code, and the same `organization_uuid` when the previous verify had one).
 - `otp_attempts_exceeded` (5 wrong codes lock the email for 15 minutes, even if
-  a new code is requested meanwhile): wait out the lock, then one fresh
-  request-code, ask the human for the **new** inbox code, and one verify.
+  a new code is requested meanwhile): show the 429 `detail` and `retry_after` to
+  the human first, wait out the lock, then one fresh request-code, ask the human
+  for the **new** inbox code, and verify it (plus the multi-org second verify
+  below, when the account asks for an organization).
 - Never re-POST in a loop, and never request a new code during a wait to get
   around it.
 - After any of these, continue the round trip above: a multi-org account answers
