@@ -4,6 +4,13 @@ All notable changes to the Dailybot agent skill pack are documented in this
 file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.25.5] — 2026-12-07
+
+### Changes
+
+- fix(auth): never a new code after an OTP 429; resume at the failed step after a late upgrade (#107)
+
+
 ## [3.25.4] — 2026-12-06
 
 ### Changes
